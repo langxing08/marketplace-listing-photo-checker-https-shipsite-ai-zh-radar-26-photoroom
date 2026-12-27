@@ -273,7 +273,8 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
   const onPrimary = () => {
     if (phase === "working") return;
     if (!held) {
-      fileRef.current?.focus();
+      setError({ code: "no_photo", message: t.errorNoPhoto });
+      setPhase("error");
       return;
     }
     if (held.reject) {
@@ -298,7 +299,11 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
     : "";
 
   return (
-    <div data-capability="listing-photo-check" data-operation="check">
+    <div
+      data-capability="listing-photo-check"
+      data-operation="check"
+      data-state={phase === "working" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
+    >
       <ToolFrame
         id="checker"
       label={t.toolLabel}
@@ -387,8 +392,8 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
             </p>
           ) : null}
           <div className="capability-actions pc-actions">
-            <PrimaryAction hint={t.analyzeNotReady} aria-disabled={!held || undefined} className="primary" onClick={onPrimary}>
-              {phase === "working" ? t.working : held ? t.analyze : t.analyzeNotReady}
+            <PrimaryAction className="primary" onClick={onPrimary}>
+              {phase === "working" ? t.working : t.analyze}
             </PrimaryAction>
             {phase === "working" ? (
               <div className="pc-progress">

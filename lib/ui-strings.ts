@@ -28,7 +28,6 @@ const primary = {
   choosePhoto: "Choose a photo",
   specLine: "{name} photo rules: at least {minPx} px on the shorter side, {formats}, up to {mb} MB.",
   analyze: "Analyze photo",
-  analyzeNotReady: "Choose a photo first",
   working: "Checking…",
   removePhoto: "Remove photo",
   sampleLink: "Try the sample photo",
@@ -43,6 +42,7 @@ const primary = {
 
   // errors
   errorTooLarge: "That file is {mb} MB. The checker reads photos up to 15 MB — compress the photo or ask the seller for a smaller export, then check again.",
+  errorNoPhoto: "No photo chosen yet. The checker reads one JPEG, PNG or WebP photo up to 15 MB — choose one, then check again.",
   errorNotImage: "That file isn't a readable photo. Check it opens in your image viewer, and try the original download rather than a chat-app copy.",
   errorDecode: "This browser couldn't read that photo. Re-save it as JPEG or PNG and check again.",
   retry: "Try again",
