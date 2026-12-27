@@ -1,0 +1,38 @@
+{
+  "title": "Contact",
+  "description": "Write to the site's owner through the form: a result that looks wrong, a missing check, or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use the form below to reach the owner directly. Messages land in the site's own mailbox, and you will hear back once yours has been read.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What you can write about",
+      "body": "Three kinds of message are most useful, and each one gets answered faster with the right details included.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If the checker reported something you believe is mistaken, say what photo you checked (roughly: what it showed and where it was from), what the result said, and what you expected instead."
+        },
+        {
+          "title": "A missing check or marketplace",
+          "body": "If the photo specs for the marketplace you buy on are missing, name the marketplace. Feature requests are welcome too."
+        },
+        {
+          "title": "Privacy questions",
+          "body": "For questions about your data or a request to delete a message you sent, mention the date you wrote so it can be found."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The owner cannot review a listing or settle a dispute with a seller on your behalf: the tool is how photos get checked here, and it only checks what you upload. The site also never stores your photos, so nothing you have checked can be recovered or re-sent later."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact"
+  }
+}
