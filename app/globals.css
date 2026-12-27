@@ -52,3 +52,15 @@ figcaption a,
   text-decoration: underline;
 }
 
+/* The FAQ carries no hairline rules: the questions separate by space and the
+   weight change between question and answer already does the work, and lines
+   are kept for real tables and form fields (post-launch taste fix,
+   2026-12-27: 6 thin rules, 881px). The kit's own geometry stays untouched. */
+.ss-faq {
+  border-block-start: 0;
+}
+
+.ss-faq-item {
+  border-block-end: 0;
+}
+
