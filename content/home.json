@@ -19,19 +19,19 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "The tool runs three checks on the photo you give it, entirely on your device. Here is each one.",
+      "body": "Pick the marketplace you're buying on, drop in the photo, and the checker runs three passes on it entirely in your browser. Here is what each one reads.",
       "steps": [
         {
           "title": "It reads the photo metadata",
-          "body": "Every digital photo carries embedded information, and most photos keep some of it. Missing camera data, editing-software traces or a generation timestamp tell you how the image came to exist."
+          "body": "The checker parses the EXIF block a JPEG carries: camera make and model, the software that saved the file, and the original capture date. A software tag naming a generation tool — Midjourney, DALL·E, Firefly and the rest on the tool's list — is the clearest signal this check can give. A tag naming an editor such as Photoshop, Canva or PhotoRoom means the photo was retouched, which is normal, but background-erase tools sit on the same list. A file with no camera data — the usual state after a screenshot or a chat-app download — is reported as absent, plainly, because absence alone proves nothing."
         },
         {
           "title": "It looks for AI traces in the pixels",
-          "body": "Pixel-level heuristics flag the tell-tale marks of an AI-generated photo: garbled text on labels and screens, warped hands or reflections, and textures that repeat too smoothly."
+          "body": "Four heuristics run over a downscaled copy of the image: whether more than about 28% of the frame is one perfectly uniform white (AI product shots and 3D renders fill backgrounds with identical white; a real camera always leaves faint sensor noise), whether neighbouring pixels differ less than a camera usually records (generated and heavily upscaled photos paint waxy, grain-free textures), whether the lighting is blown out or too dark for the checks to read, and whether the file is under 30 KB — thumbnail or screenshot territory. Every flag lists what can set it off innocently, from studio paper backdrops to heavy compression."
         },
         {
           "title": "It compares the marketplace photo specs",
-          "body": "The result is checked against the photo rules of the marketplace you're buying on, so you also see whether the image meets the platform's own listing photo requirements. Each finding is listed separately with an uncertainty note, because no single check settles a photo's origin on its own."
+          "body": "The file is measured against the photo rules of the marketplace you picked: eBay takes 500 px on the shorter side and 7 MB as JPEG or PNG, Etsy wants 2000 px and 1 MB as JPEG, PNG or GIF, Facebook Marketplace 500 px and 4 MB, Amazon 1000 px and 10 MB as JPEG, PNG or TIFF. A listing photo that misses these is rejected at upload or compressed so hard the metadata above is erased. Each finding lands on its own line with an uncertainty note, because no single check settles a photo's origin on its own."
         }
       ]
     },
@@ -42,11 +42,11 @@
       "items": [
         {
           "title": "No score, no accuracy claim",
-          "body": "You will not get a percentage that the photo is fake. Detecting AI images is never certain, and a confident-sounding score would just be a guess dressed up."
+          "body": "You will not get a percentage that the photo is fake. Detecting AI images is never certain, and a confident-sounding score would just be a guess dressed up. The report counts its findings as clear, caution or fix instead."
         },
         {
           "title": "Screenshots lose the metadata",
-          "body": "If the photo was screenshotted or cropped, its embedded photo metadata is usually gone. The pixel checks still run, but they carry more of the weight alone."
+          "body": "Only a JPEG carries the EXIF block this check reads; a PNG or WebP screenshot has none, and the report says so rather than pretending to look. The pixel checks still run, but they carry more of the weight alone."
         },
         {
           "title": "A clean result is not proof it's real",
@@ -76,7 +76,7 @@
     {
       "id": "start",
       "title": "Run the check",
-      "body": "Got a listing photo open in another tab? Save it, drop it in above, and read the findings."
+      "body": "Got a listing photo open in another tab? Save it, drop it in above, pick your marketplace, and read the findings. Not holding one right now? \"Try the sample photo\" under the tool runs the same checks on a real, freely licensed product photo, so you can see a worked inspection report before you commit your own file."
     }
   ],
   "faq": [
@@ -87,6 +87,14 @@
     {
       "question": "Can I check a screenshot of a listing instead of the original photo?",
       "answer": "You can, but expect less. Screenshots and crops strip out the embedded photo metadata, so that check reports nothing and the pixel checks carry the result on their own."
+    },
+    {
+      "question": "Which marketplaces does the checker know?",
+      "answer": "Four, with the photo rules each publishes: eBay, Etsy, Facebook Marketplace and Amazon. The picker defaults to eBay. The same photo can pass one marketplace's specs and fail another's, because the caps differ — Etsy's 1 MB is by far the tightest."
+    },
+    {
+      "question": "Does my photo get uploaded anywhere?",
+      "answer": "No. The file is decoded and measured inside your own browser tab, and nothing is sent to a server. After a check the site records only an anonymous summary of the job — which checks ran and how they came out — never the photo itself."
     },
     {
       "question": "Can I use the result as proof a seller scammed me?",

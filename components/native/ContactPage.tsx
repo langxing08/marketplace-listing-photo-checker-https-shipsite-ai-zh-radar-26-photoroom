@@ -15,7 +15,7 @@ export default function ContactPage({ content, config }: PageProps) {
   return (
     <>
       <SkipLink t={t} />
-      <SiteHeader path="/contact/" t={t} />
+      <SiteHeader config={config} t={t} />
       <main id="main">
         <Section id="contact-top" title={content.h1} lead={content.heroText} level={1} />
         <Section id="write" title={t.contactFormTitle} band>
@@ -36,7 +36,7 @@ export default function ContactPage({ content, config }: PageProps) {
           );
         })}
       </main>
-      <SiteFooter path="/contact/" t={t} />
+      <SiteFooter config={config} t={t} />
     </>
   );
 }

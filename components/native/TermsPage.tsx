@@ -13,12 +13,12 @@ export default function TermsPage({ content, config }: PageProps) {
   return (
     <>
       <SkipLink t={t} />
-      <SiteHeader path="/terms/" t={t} />
+      <SiteHeader config={config} t={t} />
       <main id="main">
         <Section id="terms-top" title={content.h1} lead={content.heroText} level={1} />
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            <p>{inline(section.body)}</p>
+            <div><p>{inline(section.body)}</p></div>
           </Section>
         ))}
         <p className="pc-policy-helper">
@@ -26,7 +26,7 @@ export default function TermsPage({ content, config }: PageProps) {
           {t.policyHelperTool} <a href="/#tool">{t.toolCtaShort}</a>
         </p>
       </main>
-      <SiteFooter path="/terms/" t={t} />
+      <SiteFooter config={config} t={t} />
     </>
   );
 }

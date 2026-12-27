@@ -161,6 +161,7 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
         isSample,
       });
       setStage({ label: "", value: 100 });
+      if (typeof window !== "undefined") window.__pcRun = (window.__pcRun || 0) + 1;
       setPhase("done");
     } catch {
       setStage({ label: "", value: 0 });
@@ -253,10 +254,21 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
     onPick(event.dataTransfer.files?.[0] ?? null);
   };
 
+  const focusInput = () => {
+    const input = fileRef.current;
+    if (!input) return;
+    // preventScroll: html{scroll-behavior:smooth} turns a bare focus() into a
+    // smooth scroll; nearest+instant keeps keyboard focus visible without animating.
+    input.focus({ preventScroll: true });
+    input.scrollIntoView({ block: "nearest", behavior: "instant" as ScrollBehavior });
+  };
+
   const onPrimary = () => {
     if (phase === "working") return;
     if (!held) {
-      fileRef.current?.focus();
+      setError({ code: "no_photo", message: t.errorEmpty });
+      setPhase("error");
+      focusInput();
       return;
     }
     void runCheck({ file: held.file, url: held.url }, rules, held.isSample);
@@ -275,11 +287,13 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
         : formatMessage(t.summaryAllClear, { name: report.marketplace.name })
     : "";
 
+  const frameState = phase === "working" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle";
   return (
-    <ToolFrame
-      id="checker"
-      label={t.toolLabel}
-      state={phase === "working" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
+    <div className="pc-tool-root" data-capability="listing-photo-check" data-operation="check" data-state={frameState}>
+      <ToolFrame
+        id="checker"
+        label={t.toolLabel}
+        state={frameState}
       error={phase === "error" ? (error?.code ?? "error") : undefined}
       input={
         <>
@@ -356,7 +370,7 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
                 className="pc-retry"
                 onClick={() => {
                   if (held) void runCheck({ file: held.file, url: held.url }, rules, held.isSample);
-                  else fileRef.current?.focus();
+                  else focusInput();
                 }}
               >
                 {t.retry}
@@ -364,7 +378,7 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
             </p>
           ) : null}
           <div className="capability-actions pc-actions">
-            <PrimaryAction hint={t.analyzeNotReady} aria-disabled={!held || undefined} className="primary" onClick={onPrimary}>
+            <PrimaryAction className={held ? "primary" : "primary pc-notready"} onClick={onPrimary}>
               {phase === "working" ? t.working : held ? t.analyze : t.analyzeNotReady}
             </PrimaryAction>
             {phase === "working" ? (
@@ -388,6 +402,7 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
               type="button"
               className="pc-sample-link"
               data-shipsite-sample
+              data-shipsite-example
               onClick={() => void loadSample()}
               disabled={sampleLoading || phase === "working"}
             >
@@ -397,7 +412,7 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
         </>
       }
       result={held && report && phase !== "error" ? (
-        <article className="pc-sheet" data-tool-output aria-label={t.sheetTitle}>
+        <article className="pc-sheet" data-tool-output data-run={typeof window !== "undefined" ? String(window.__pcRun || 0) : "0"} aria-label={t.sheetTitle}>
           <header className="pc-sheet-head">
             <div>
               <p className="pc-sheet-kicker">{held.isSample ? `${t.sampleBadge} · ${t.sheetTitle}` : t.sheetTitle}</p>
@@ -457,10 +472,11 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
             <p>{report.recommendation}</p>
           </div>
           {held.isSample ? (
-            <p className="pc-sample-credit">{formatMessage(t.sampleCredit, { credit: sampleCredit })}</p>
+            <p className="pc-sample-credit" data-shipsite-example-credit>{formatMessage(t.sampleCredit, { credit: sampleCredit })}</p>
           ) : null}
         </article>
       ) : null}
-    />
+      />
+    </div>
   );
 }

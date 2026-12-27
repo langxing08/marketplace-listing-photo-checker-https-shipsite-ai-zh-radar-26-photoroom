@@ -14,7 +14,7 @@ export default function AboutPage({ content, config }: PageProps) {
   return (
     <>
       <SkipLink t={t} />
-      <SiteHeader path="/about/" t={t} />
+      <SiteHeader config={config} t={t} />
       <main id="main">
         <Section id="about-top" title={content.h1} lead={content.heroText} level={1} />
         {content.sections.map((section) => {
@@ -80,7 +80,7 @@ export default function AboutPage({ content, config }: PageProps) {
           }
         />
       </main>
-      <SiteFooter path="/about/" t={t} />
+      <SiteFooter config={config} t={t} />
     </>
   );
 }
