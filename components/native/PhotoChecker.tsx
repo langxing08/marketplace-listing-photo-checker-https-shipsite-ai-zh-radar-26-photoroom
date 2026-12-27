@@ -7,7 +7,7 @@
 // as one inspection report.
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent } from "react";
-import { Dropzone, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import {
   MARKETPLACES,
@@ -345,22 +345,13 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
               mb: String(rules.maxMB),
             })}
           </p>
-          <div onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
-            <Dropzone
-              over={dragging}
-              choose={t.choosePhoto}
-              file={
-                <input
-                  ref={fileRef}
-                  className="pc-file-input"
-                  type="file"
-                  accept="image/*"
-                  data-tool-input="photo"
-                  onChange={(event) => onPick(event.target.files?.[0])}
-                  aria-label={t.choosePhoto}
-                />
-              }
-            >
+          <div
+            className="ss-drop"
+            data-over={dragging ? "" : undefined}
+            onDragOver={onDragOver}
+            onDragLeave={onDragLeave}
+            onDrop={onDrop}
+          >
               <div className="pc-drop-inner">
                 <svg
                   viewBox="0 0 24 24"
@@ -385,7 +376,18 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
                   </span>
                 ) : null}
               </div>
-            </Dropzone>
+              <label className="ss-file ss-secondary">
+                {t.choosePhoto}
+                <input
+                  ref={fileRef}
+                  className="pc-file-input"
+                  type="file"
+                  accept="image/*"
+                  data-tool-input="photo"
+                  onChange={(event) => onPick(event.target.files?.[0])}
+                  aria-label={t.choosePhoto}
+                />
+              </label>
           </div>
           {phase === "error" && error ? (
             <p className="pc-error" role="alert" data-tool-output>

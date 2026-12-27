@@ -90,8 +90,11 @@ a{color:var(--accent)}
 .pc-progress-track{height:8px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--control-line);overflow:hidden}
 .pc-progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease-out}
 
-/* The inspection report: the page's one rich moment */
-.pc-sheet{display:grid;gap:.5rem;padding:.7rem .85rem;border:1px solid var(--control-line);border-radius:var(--radius-large);background:var(--surface);animation:pc-in .3s ease-out both}
+/* The inspection report: the page's one rich moment. Bounded to the viewport
+   so the whole run fits one screen (the report scrolls inside its own box
+   instead of stretching the page past a 900px screen and pushing the actions
+   off it); shorter reports are untouched. */
+.pc-sheet{display:grid;gap:.5rem;align-content:start;padding:.7rem .85rem;border:1px solid var(--control-line);border-radius:var(--radius-large);background:var(--surface);animation:pc-in .3s ease-out both;max-block-size:calc(100svh - 9rem);overflow:auto}
 @keyframes pc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pc-sheet-head{display:flex;gap:1rem;align-items:flex-start;justify-content:space-between}
 .pc-sheet-kicker{margin:0;font-weight:600;color:var(--text-soft);font-size:.92rem}
