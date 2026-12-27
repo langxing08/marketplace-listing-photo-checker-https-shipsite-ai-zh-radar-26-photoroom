@@ -1,0 +1,34 @@
+{
+  "title": "About Marketplace Listing Photo Checker",
+  "description": "What this site does, how a check is made, what it does not do, and who runs it.",
+  "h1": "About Marketplace Listing Photo Checker",
+  "heroText": "This site is a free photo checker for people buying on online marketplaces, built around one question: is this listing photo what it claims to be?",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "who-this-is-for",
+      "title": "Who it is for",
+      "body": "Anyone about to pay for an item on a marketplace and unsure whether the first photo is genuine. Sellers who want to double-check their own photo before listing can use it the same way, but buyers are who it was built for."
+    },
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The check reads the photo's embedded metadata, runs pixel heuristics for common AI-generated photo traces, and compares the image with the photo specs of the marketplace you select. Everything runs in your browser: the photo is never uploaded to a server. That is also the method's limit. A screenshot or crop arrives with its metadata already stripped, and a heavily compressed image gives the pixel checks less to work with, so results on those are thinner."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "It does not give a score, a percentage or a verdict that a photo is fake. It does not identify who made or edited an image, and it does not monitor or scan listings on its own. You bring the photo; it reads that photo."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, with no company behind it and nothing to sell you. If something here looks wrong or a check you need is missing, the contact form goes straight to the owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Marketplace Listing Photo Checker"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Marketplace Listing Photo Checker",
+  "short_name": "Marketplace Listing Phot",
+  "description": "Check a marketplace listing photo for AI or fake-image signs in your browser. Free, no sign-up, the photo never leaves your device — every finding with its evidence.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef1ea",
+  "theme_color": "#eef1ea",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

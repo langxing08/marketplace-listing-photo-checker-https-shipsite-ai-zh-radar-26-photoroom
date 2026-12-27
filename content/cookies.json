@@ -1,0 +1,24 @@
+{
+  "title": "Cookie Notice",
+  "description": "This site uses no advertising or tracking cookies.",
+  "h1": "Cookie Notice",
+  "heroText": "Almost nothing to report: the site does not set advertising or tracking cookies.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-used",
+      "title": "Cookies this site uses",
+      "body": "Only what the pages need to work, such as keeping your checker settings during a visit. There are no advertising cookies, no analytics tracking cookies and no cross-site tracking of any kind."
+    },
+    {
+      "id": "withdrawing-consent",
+      "title": "Changing your choice",
+      "body": "Since nothing beyond the basics is set, there is nothing to opt out of. If your browser has stored this site's cookies, clearing them in the browser settings removes everything the site has set."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice"
+  }
+}

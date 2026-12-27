@@ -1,0 +1,154 @@
+{
+  "title": "Marketplace Listing Photo Checker – Free & Instant",
+  "description": "Check one listing photo in your browser: metadata, pixel checks for AI traces and marketplace photo specs, each finding with an uncertainty note. Free, no sign-up.",
+  "h1": "Marketplace Listing Photo Checker",
+  "heroText": "Upload one listing photo and get a straight answer about it: the checker reads its photo metadata, looks for common AI-generated photo traces in the pixels, and compares it with the photo rules of the marketplace you're buying on. Each finding comes with a note on how certain it is and a suggested next action. It's free, needs no account, and the photo never leaves your browser.",
+  "ctas": [
+    {
+      "label": "Check a listing photo now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the check works",
+      "href": "/#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the check works",
+      "body": "The tool runs three checks on the photo you give it, entirely on your device. Here is each one.",
+      "steps": [
+        {
+          "title": "It reads the photo metadata",
+          "body": "Every digital photo carries embedded information, and most photos keep some of it. Missing camera data, editing-software traces or a generation timestamp tell you how the image came to exist."
+        },
+        {
+          "title": "It looks for AI traces in the pixels",
+          "body": "Pixel-level heuristics flag the tell-tale marks of an AI-generated photo: garbled text on labels and screens, warped hands or reflections, and textures that repeat too smoothly."
+        },
+        {
+          "title": "It compares the marketplace photo specs",
+          "body": "The result is checked against the photo rules of the marketplace you're buying on, so you also see whether the image meets the platform's own listing photo requirements. Each finding is listed separately with an uncertainty note, because no single check settles a photo's origin on its own."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What this checker cannot tell you",
+      "body": "Honest limits, stated up front: this is evidence, not a verdict.",
+      "items": [
+        {
+          "title": "No score, no accuracy claim",
+          "body": "You will not get a percentage that the photo is fake. Detecting AI images is never certain, and a confident-sounding score would just be a guess dressed up."
+        },
+        {
+          "title": "Screenshots lose the metadata",
+          "body": "If the photo was screenshotted or cropped, its embedded photo metadata is usually gone. The pixel checks still run, but they carry more of the weight alone."
+        },
+        {
+          "title": "A clean result is not proof it's real",
+          "body": "A photo with no detectable AI traces may still be AI-made. The tool tells you what it can see, and what it cannot. The [about page](/about/) explains how a result is made and what shapes it."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "What to do if the photo looks suspect",
+      "body": "A check is the first step, not the last one. Buyers deal with this exact problem in public: one thread on r/isthisAI about a suspicious listing photo drew [2,805 comments from people trying to settle it](https://www.reddit.com/r/isthisAI/comments/1quspzw/friend_sent_me_the_marketplace_listing_thinking/) by eye. When the result gives you a concrete finding, act on it:",
+      "items": [
+        {
+          "title": "Ask for real photos",
+          "body": "Request specific, dated photos of the item from another angle or next to a handwritten note. A seller who has the item can do this in minutes."
+        },
+        {
+          "title": "Search the image yourself",
+          "body": "A reverse image search with Google Lens shows whether the same photo appears elsewhere, in other listings or on other sites, under different names."
+        },
+        {
+          "title": "Report and use buyer protection",
+          "body": "If a marketplace photo turns out to be fake or AI-generated, report the fake listing to the platform and lean on its buyer protection when the item arrives not as pictured. Etsy buyers raise the same concern about [AI-generated listing photos](https://www.reddit.com/r/Etsy/comments/1syvbl5/im_wondering_how_are_people_reacting_for_ai/)."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Run the check",
+      "body": "Got a listing photo open in another tab? Save it, drop it in above, and read the findings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will the checker give me a percentage score?",
+      "answer": "No. The result lists individual findings, each with a note on how certain it is. A single score would hide that uncertainty, and no method today can measure how likely a photo is AI-generated with a trustworthy percentage."
+    },
+    {
+      "question": "Can I check a screenshot of a listing instead of the original photo?",
+      "answer": "You can, but expect less. Screenshots and crops strip out the embedded photo metadata, so that check reports nothing and the pixel checks carry the result on their own."
+    },
+    {
+      "question": "Can I use the result as proof a seller scammed me?",
+      "answer": "Treat it as a reason to look closer, not as evidence. It lists what the image shows and how sure the checks are, which is enough to decide whether to ask the seller for more photos or report the listing."
+    },
+    {
+      "question": "Why is the checker free?",
+      "answer": "Because everything runs inside your own browser, checking a photo costs the site nothing, so there is no account and no charge. The page keeps advertising and sponsor messages out of the tool and out of your results."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Marketplace Listing Photo Checker",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (runs in the browser)",
+        "description": "Checks a marketplace listing photo for AI-generation traces, reads its metadata and compares it with marketplace photo specs. Free, no sign-up, runs in the visitor's browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the checker give me a percentage score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The result lists individual findings, each with a note on how certain it is. A single score would hide that uncertainty, and no method today can measure how likely a photo is AI-generated with a trustworthy percentage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I check a screenshot of a listing instead of the original photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can, but expect less. Screenshots and crops strip out the embedded photo metadata, so that check reports nothing and the pixel checks carry the result on their own."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the result as proof a seller scammed me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Treat it as a reason to look closer, not as evidence. It lists what the image shows and how sure the checks are, which is enough to decide whether to ask the seller for more photos or report the listing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the checker free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because everything runs inside your own browser, checking a photo costs the site nothing, so there is no account and no charge. The page keeps advertising and sponsor messages out of the tool and out of your results."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

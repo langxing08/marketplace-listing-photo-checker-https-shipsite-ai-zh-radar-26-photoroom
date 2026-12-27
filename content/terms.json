@@ -1,0 +1,34 @@
+{
+  "title": "Terms of Use",
+  "description": "How you may use this site, what the results are, and the limits of liability.",
+  "h1": "Terms of Use",
+  "heroText": "The short version: use the tool freely, treat its results as information, and know the boundary.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "You may use the checker for any lawful purpose, including checking photos before you buy. You may not use the site to break the law, to harass anyone, or to imply that the site endorses a product or seller."
+    },
+    {
+      "id": "results-and-warranty",
+      "title": "What the results are",
+      "body": "Results are informational: findings with uncertainty notes, not certified judgments about a photo's origin. The site offers the tool as-is, with no warranty of accuracy, completeness or fitness for a particular purpose."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the owner is not liable for losses that follow from decisions you make based on a check, including purchases, reports or disputes. You decide what to do with the findings."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This site is independent and not affiliated with, endorsed by or sponsored by any marketplace it names, including Facebook Marketplace and Etsy. Their names appear only to describe the photo rules and the situations buyers face."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use"
+  }
+}
