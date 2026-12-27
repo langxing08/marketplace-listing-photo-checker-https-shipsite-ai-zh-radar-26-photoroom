@@ -1,5 +1,5 @@
 // The home page: the checker first, the working example just under it, then
-// how the check works (with the sample photo beside it), the honest limits,
+// how the check works (with the sample photo in its flow), the honest limits,
 // what to do next, questions — and the page ends back at the tool.
 import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import PhotoChecker from "@/components/native/PhotoChecker";
@@ -46,26 +46,24 @@ export default function HomePage({ content, config }: PageProps) {
                 key={section.id}
                 id={section.id}
                 title={section.title}
-                aside={
-                  <figure className="pc-figure">
-                    <img
-                      src={SAMPLE_PHOTO.src}
-                      alt={SAMPLE_PHOTO.alt}
-                      width={SAMPLE_PHOTO.width}
-                      height={SAMPLE_PHOTO.height}
-                      loading="lazy"
-                    />
-                    <figcaption>
-                      The sample photo the checker above analyses. Photo via{" "}
-                      <a href={SAMPLE_PHOTO.sourceUrl} rel="noopener noreferrer">
-                        Wikimedia Commons
-                      </a>
-                      , {SAMPLE_PHOTO.licence}.
-                    </figcaption>
-                  </figure>
-                }
               >
                 <p>{inline(section.body)}</p>
+                <figure className="pc-figure">
+                  <img
+                    src={SAMPLE_PHOTO.src}
+                    alt={SAMPLE_PHOTO.alt}
+                    width={SAMPLE_PHOTO.width}
+                    height={SAMPLE_PHOTO.height}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    The sample photo the checker above analyses. Photo via{" "}
+                    <a href={SAMPLE_PHOTO.sourceUrl} rel="noopener noreferrer">
+                      Wikimedia Commons
+                    </a>
+                    , {SAMPLE_PHOTO.licence}.
+                  </figcaption>
+                </figure>
                 <Points ordered items={(section.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
                 <p>
                   The full method, signal by signal:{" "}
