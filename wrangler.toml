@@ -26,6 +26,11 @@ SHIPSITE_ENVIRONMENT = "production"
 name = "marketplace-listing-photo-checker-https-s-preview"
 workers_dev = true
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "mplpc-preview-db"
+database_id = "c778d350-6ee1-4668-b9ab-3d569a34c302"
+
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -45,6 +50,11 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "marketplace-listing-photo-checker-https-s"
 workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "mplpc-production-db"
+database_id = "65d723d3-5c76-408c-b5a2-e374390d1084"
 
 [env.production.assets]
 directory = "dist"

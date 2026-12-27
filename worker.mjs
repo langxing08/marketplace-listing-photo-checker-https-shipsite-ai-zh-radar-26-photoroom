@@ -196,12 +196,108 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ---- The site's own backend: the two routes its pages call ----------------
+// POST /api/_site/contact  — the contact form; stores the message in D1.
+// POST /api/_site/events   — the analytics kit; stores one event in D1.
+// This site sells nothing (free-first launch): it has no checkout, no paid
+// plan and no webhook, so no payment event is ever accepted or synthesized —
+// the kit's payment event names are refused with 400 per the contract.
+// Both routes are same-origin POSTs from the site's own pages. GET and every
+// other path answer 404, so a visitor who opens an API address gets the built
+// 404 page, never raw data. Aggregate mode: an event with an empty sid is
+// stored without any identifier.
+
+const BLOCKED_EVENT_NAMES = new Set([
+  "checkout_started", "checkout_completed", "purchase", "refund",
+  "paid_task", "checkout_expired", "payment_failed", "checkout_error",
+]);
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+function visitorKey(request) {
+  return request.headers.get("x-shipsite-qa-visit") ?? request.headers.get("cf-connecting-ip") ?? "unknown";
+}
+
+function hexId(prefix) {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return prefix + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Sliding-window rate limit, per visitor per route, in memory (one isolate's
+// worth: enough to stop a stuck client from filling the table).
+const rateBuckets = new Map();
+function rateLimited(route, visitor, limit, windowMs) {
+  const now = Date.now();
+  const key = `${route}:${visitor}`;
+  const hits = (rateBuckets.get(key) ?? []).filter((t) => now - t < windowMs);
+  rateBuckets.set(key, hits);
+  if (hits.length >= limit) return true;
+  hits.push(now);
+  return false;
+}
+
+async function handleApi(request, env) {
+  const url = new URL(request.url);
+  if (request.method !== "POST") return json({ ok: false, error: "not_found" }, 404);
+  const visitor = visitorKey(request);
+  if (url.pathname === "/api/_site/contact") {
+    if (rateLimited("contact", visitor, 5, 3600000)) return json({ ok: false, error: "rate_limited" }, 429);
+    let body;
+    try { body = await request.json(); } catch { return json({ ok: false, error: "invalid" }, 400); }
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    if (!email.includes("@") || email.length > 320 || message.length < 1 || message.length > 10000) {
+      return json({ ok: false, error: "invalid" }, 400);
+    }
+    if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+    const id = hexId("msg_");
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+        .bind(id, String(body?.path ?? "/contact/"), JSON.stringify({ email, message, name: body?.name ?? null, url: body?.url ?? null }), new Date().toISOString())
+        .run();
+    } catch {
+      return json({ ok: false, error: "storage_unavailable" }, 503);
+    }
+    return json({ ok: true, id });
+  }
+  if (url.pathname === "/api/_site/events") {
+    if (rateLimited("events", visitor, 600, 60000)) return json({ ok: false, error: "rate_limited" }, 429);
+    let body;
+    try { body = await request.json(); } catch { return json({ ok: false, error: "refused" }, 400); }
+    const name = typeof body?.name === "string" ? body.name : "";
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name) || BLOCKED_EVENT_NAMES.has(name)) {
+      return json({ ok: false, error: "refused" }, 400);
+    }
+    if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+    const sid = typeof body?.sid === "string" && body.sid ? body.sid : null;
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(hexId("evt_"), name, String(body?.path ?? "/"), JSON.stringify(body?.props ?? {}), new Date().toISOString(), sid)
+        .run();
+    } catch {
+      return json({ ok: false, error: "storage_unavailable" }, 503);
+    }
+    return json({ ok: true });
+  }
+  return json({ ok: false, error: "not_found" }, 404);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...(env.SHIPSITE_ENVIRONMENT !== "production" ? { "X-Robots-Tag": "noindex, nofollow" } : {}) } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      if (request.method === "POST") return handleApi(request, env);
+      // A visitor who opens an API address gets the built 404 page, never raw JSON.
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -220,6 +316,7 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    if (env.SHIPSITE_ENVIRONMENT !== "production") headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

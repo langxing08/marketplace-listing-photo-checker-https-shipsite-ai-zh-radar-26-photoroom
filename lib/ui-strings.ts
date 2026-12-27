@@ -12,13 +12,80 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // chrome
+  skipToContent: "Skip to content",
+  menuLabel: "Menu",
+  faqSectionTitle: "Questions people ask before checking a photo",
+
+  // the tool
+  toolLabel: "Listing photo checker",
+  marketplaceLabel: "Marketplace",
+  dropTitle: "Drop the listing photo here",
+  dropHint: "JPEG, PNG or WebP, up to 15 MB. The photo never leaves your device.",
+  choosePhoto: "Choose a photo",
+  specLine: "{name} photo rules: at least {minPx} px on the shorter side, {formats}, up to {mb} MB.",
+  analyze: "Analyze photo",
+  analyzeNotReady: "Choose a photo first",
+  working: "Checking…",
+  removePhoto: "Remove photo",
+  sampleLink: "Try the sample photo",
+  sampleLoading: "Loading sample…",
+  sampleError: "The sample photo couldn't load — check your connection and try again.",
+
+  // working stages
+  stageRead: "Reading the file…",
+  stageMeta: "Reading photo metadata…",
+  stagePixels: "Scanning pixels…",
+  stageSpecs: "Comparing with {name} rules…",
+
+  // errors
+  errorTooLarge: "That file is {mb} MB. The checker reads photos up to 15 MB — compress the photo or ask the seller for a smaller export, then check again.",
+  errorNotImage: "That file isn't a readable photo. Check it opens in your image viewer, and try the original download rather than a chat-app copy.",
+  errorDecode: "This browser couldn't read that photo. Re-save it as JPEG or PNG and check again.",
+  retry: "Try again",
+
+  // the inspection report
+  sheetTitle: "Inspection report",
+  sheetIntro: "Each finding carries an uncertainty note — this is evidence for your judgement, not a verdict.",
+  verdictClear: "Clear",
+  toolCtaShort: "Check a photo now",
+  legalUpdated: "Last updated",
+  aboutClosing: "The checker runs in your browser and asks for nothing but the photo.",
+  contactFormTitle: "Write to the owner",
+  policyContactLink: "contact form",
+  aboutDiagramCaption: "One check reads three things: the file's embedded metadata, its pixels, and the marketplace's photo rules.",
+  contactEmailLabel: "Your email",
+  contactEmailHint: "For the reply. Nothing else is sent with it.",
+  contactMessageLabel: "Your message",
+  contactMessageHint: "What you checked, what the result said, and what you expected instead.",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactStatusOk: "Stored. The owner reads the mailbox and answers by email.",
+  contactStatusError: "That did not reach the mailbox. Check your connection and send again.",
+  policyHelper: "Questions about this page? Write via the",
+  policyHelperTool: "or run a check:",
+  verdictCaution: "Caution",
+  verdictFix: "Fix",
+  uncertaintyLabel: "Uncertainty:",
+  nextLabel: "Next:",
+  recommendLabel: "Recommended next step",
+  summaryFixes: "{n} {word} needed against {name}'s photo rules",
+  summaryCautions: "{n} cautions on how the photo was made",
+  summaryAllClear: "Meets {name}'s photo rules; nothing here says it is AI-made",
+  summaryFixWord: "fix",
+  metaFile: "File",
+  metaResolution: "Resolution",
+  metaSizeLabel: "Size",
+  metaPixels: "{w} × {h} px",
+  metaSize: "{mb} MB",
+  metaFormat: "Format",
+  metaMarketplace: "Marketplace",
+  sampleBadge: "Sample",
+  sampleCredit: "Sample photo — {credit}",
+  removeButton: "Remove photo",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +95,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
