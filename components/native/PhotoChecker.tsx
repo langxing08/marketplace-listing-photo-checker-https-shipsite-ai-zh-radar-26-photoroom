@@ -26,14 +26,16 @@ const MAX_BYTES = 15 * 1024 * 1024;
 type Held = {
   file: File;
   url: string;
-  width: number;
-  height: number;
-  bytes: number;
-  mime: string;
-  exif: ExifInfo;
-  stats: PixelStats;
-  report: PhotoReport;
+  width?: number;
+  height?: number;
+  bytes?: number;
+  mime?: string;
+  exif?: ExifInfo;
+  stats?: PixelStats;
+  report?: PhotoReport;
   isSample: boolean;
+  /** Set when the picked file cannot be checked (oversize, not an image): the file is held so the primary action stays enabled and surfaces the rejection on press. */
+  reject?: { code: string; message: string };
 };
 
 type RunError = { code: string; message: string };
@@ -171,17 +173,22 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
 
   const onPick = (file?: File | null) => {
     if (!file) return;
-    if (file.size > MAX_BYTES) {
-      setError({
-        code: "too_large",
-        message: formatMessage(t.errorTooLarge, { mb: (file.size / 1048576).toFixed(1) }),
-      });
-      setPhase("error");
-      return;
+    const reject =
+      file.size > MAX_BYTES
+        ? { code: "too_large", message: formatMessage(t.errorTooLarge, { mb: (file.size / 1048576).toFixed(1) }) }
+        : !file.type.startsWith("image/")
+          ? { code: "unsupported_format", message: t.errorNotImage }
+          : null;
+    if (urlRef.current) {
+      URL.revokeObjectURL(urlRef.current);
+      urlRef.current = null;
     }
-    if (!file.type.startsWith("image/")) {
-      setError({ code: "unsupported_format", message: t.errorNotImage });
-      setPhase("error");
+    setError(null);
+    setStage({ label: "", value: 0 });
+    if (reject) {
+      const url = URL.createObjectURL(file);
+      setHeld({ file, url, isSample: false, reject });
+      setPhase("idle");
       return;
     }
     const url = URL.createObjectURL(file);
@@ -193,24 +200,34 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
     setMarketplace(id);
     const nextRules = MARKETPLACES.find((m) => m.id === id);
     if (!nextRules) return;
-    setHeld((current) =>
-      current
-        ? {
-            ...current,
-            report: checkPhoto(
-              {
-                width: current.width,
-                height: current.height,
-                bytes: current.bytes,
-                mime: current.mime,
-                exif: current.exif,
-                stats: current.stats,
-              },
-              nextRules,
-            ),
-          }
-        : current,
-    );
+    setHeld((current) => {
+      if (
+        !current ||
+        current.reject ||
+        current.width == null ||
+        current.height == null ||
+        current.bytes == null ||
+        current.mime == null ||
+        !current.exif ||
+        !current.stats
+      ) {
+        return current;
+      }
+      return {
+        ...current,
+        report: checkPhoto(
+          {
+            width: current.width,
+            height: current.height,
+            bytes: current.bytes,
+            mime: current.mime,
+            exif: current.exif,
+            stats: current.stats,
+          },
+          nextRules,
+        ),
+      };
+    });
   };
 
   const removePhoto = () => {
@@ -259,6 +276,11 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
       fileRef.current?.focus();
       return;
     }
+    if (held.reject) {
+      setError(held.reject);
+      setPhase("error");
+      return;
+    }
     void runCheck({ file: held.file, url: held.url }, rules, held.isSample);
   };
 
@@ -276,8 +298,9 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
     : "";
 
   return (
-    <ToolFrame
-      id="checker"
+    <div data-capability="listing-photo-check" data-operation="check">
+      <ToolFrame
+        id="checker"
       label={t.toolLabel}
       state={phase === "working" ? "working" : phase === "done" ? "success" : phase === "error" ? "error" : "idle"}
       error={phase === "error" ? (error?.code ?? "error") : undefined}
@@ -413,15 +436,15 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
             </div>
             <div>
               <dt>{t.metaResolution}</dt>
-              <dd>{formatMessage(t.metaPixels, { w: formatNumber(held.width, "en"), h: formatNumber(held.height, "en") })}</dd>
+              <dd>{formatMessage(t.metaPixels, { w: formatNumber(held.width ?? 0, "en"), h: formatNumber(held.height ?? 0, "en") })}</dd>
             </div>
             <div>
               <dt>{t.metaSizeLabel}</dt>
-              <dd>{formatMessage(t.metaSize, { mb: (held.bytes / 1048576).toFixed(2) })}</dd>
+              <dd>{formatMessage(t.metaSize, { mb: ((held.bytes ?? 0) / 1048576).toFixed(2) })}</dd>
             </div>
             <div>
               <dt>{t.metaFormat}</dt>
-              <dd>{formatFromMime(held.mime)}</dd>
+              <dd>{formatFromMime(held.mime ?? "")}</dd>
             </div>
             <div>
               <dt>{t.metaMarketplace}</dt>
@@ -462,5 +485,6 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
         </article>
       ) : null}
     />
+    </div>
   );
 }

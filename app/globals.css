@@ -43,3 +43,12 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Links inside running text are underlined so they are not colour-only
+   (axe link-in-text-block). Nav, buttons and card titles keep their own look. */
+.ss-footer small a,
+figcaption a,
+.ss-lead a {
+  text-decoration: underline;
+}
+
