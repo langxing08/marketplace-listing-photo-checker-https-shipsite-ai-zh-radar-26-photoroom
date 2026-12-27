@@ -67,6 +67,10 @@ export default function HomePage({ content, config }: PageProps) {
               >
                 <p>{inline(section.body)}</p>
                 <Points ordered items={(section.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
+                <p>
+                  The full method, signal by signal:{" "}
+                  <a href="/how-it-works/">how AI photo detection works for marketplace listing photos</a>.
+                </p>
               </Section>
             );
           }

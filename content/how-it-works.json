@@ -1,0 +1,124 @@
+{
+  "title": "How AI Photo Detection Works for Marketplace Listings",
+  "description": "How AI photo detection works for marketplace listing photos: the visual signals, why platforms flag AI images, what detection can and cannot honestly prove.",
+  "h1": "How AI Photo Detection Works for Marketplace Listing Photos",
+  "heroText": "AI photo detection works by reading evidence — the metadata written into the file and the pixel-level traces generation tools leave behind — not by issuing a verdict. Here is what that evidence is, how this checker reads it, and what the results honestly can and cannot tell you before you pay.",
+  "ctas": [
+    {
+      "label": "Check a listing photo now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "body": "AI photo detection works by reading evidence, not by issuing a verdict. A checker looks at two kinds of evidence in a listing photo: its metadata — the EXIF tags a camera or editing app writes into the file — and pixel-level traces that generation tools tend to leave behind, such as perfectly uniform backgrounds and unnaturally smooth textures. Each finding is reported as a signal with an explanation, and every result carries a note about what that signal can and cannot honestly prove. That is how this checker works, and it is why you will never see a single score here: no one number can carry the uncertainty an honest check owes you. The check runs entirely in your browser — the photo never leaves your device — and the three passes that produce the findings are described below."
+    },
+    {
+      "id": "signals",
+      "title": "Signals you can spot yourself",
+      "body": "Before you run any tool, your own eyes can pick up the cues people most often notice in AI-generated listing photos. These are human-checkable signals — look for them while you scroll. They are separate from what the checker computes: the tool reads the file itself, you read the picture.",
+      "items": [
+        {
+          "title": "Garbled text edges",
+          "body": "Generated images struggle with small text: brand labels, price tags, book spines, instruction manuals in the background. If letters look melted, half-formed, or rearranged into near-words, that is a classic cue."
+        },
+        {
+          "title": "Too-smooth textures",
+          "body": "Real cameras record grain: fabric weave, wood pores, skin texture. Generated images often paint waxy, airbrushed surfaces that read as a render even at a casual glance."
+        },
+        {
+          "title": "Inconsistent shadows and reflections",
+          "body": "A shadow falling one way while a reflection in a tabletop or mirror says another. Generated scenes frequently get the light logic wrong across the frame."
+        },
+        {
+          "title": "Blown-out lighting",
+          "body": "A perfect studio glow with no visible light source, highlights with no detail, or a frame too dark to actually see the item — either extreme hides what a buyer needs to look at."
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "title": "How this checker evaluates a listing photo",
+      "body": "When you run a listing photo through the checker on the home page (/), it makes three passes over the file and reports what each one found as a list of signals, each with its own uncertainty note. Here is what each pass reads — and then a full worked example.",
+      "items": [
+        {
+          "title": "Pass 1 — the EXIF metadata parse",
+          "body": "The metadata pass parses the EXIF block a JPEG carries: camera make and model, the software that saved the file, the original capture date. A software tag naming a generation tool — Midjourney, DALL·E, Firefly and the others on the checker's list — is the clearest signal the check can give. A tag naming an editor such as Photoshop or Canva means the photo was retouched, which is common and not a problem by itself."
+        },
+        {
+          "title": "Pass 2 — four pixel heuristics",
+          "body": "Four checks read the pixels themselves. They flag a frame that is more than about 28% one perfectly uniform white (a real camera always leaves faint sensor noise; generated product shots and 3D renders often fill backgrounds with identical white), textures smoother than a camera usually records, lighting blown out or too dark for the checks to read, and files under 30 KB — thumbnail or screenshot territory."
+        },
+        {
+          "title": "Pass 3 — marketplace photo spec comparison",
+          "body": "The third pass measures the photo against the published photo specs of the marketplace you pick: eBay takes 500 px on the shorter side and 7 MB as JPEG or PNG, Etsy wants 2000 px and 1 MB as JPEG, PNG or GIF, Facebook Marketplace 500 px and 4 MB, Amazon 1000 px and 10 MB as JPEG, PNG or TIFF. This pass does not detect AI — it tells you whether the photo meets the bar the platform itself sets for a serious listing."
+        },
+        {
+          "title": "Worked example: input to checked output",
+          "body": "Input: the first photo from a Facebook Marketplace listing — a brand-new walnut sideboard, dead-straight angle, white background, no visible grain in the wood. Output: the metadata pass finds no camera make or model and no capture date, because the file was re-saved. The pixel pass flags roughly a third of the frame as one uniform white, above the checker's threshold, and the wood texture as smoother than a camera normally records. The specs pass confirms the photo meets Facebook Marketplace's size rules. The uncertainty note reads, in effect: these traces are consistent with an AI-generated image, but a heavily edited real photo can look similar — ask the seller before you decide. That is a complete result: evidence, and the honest limit of the evidence."
+        }
+      ]
+    },
+    {
+      "id": "why-marketplaces-flag",
+      "title": "Why marketplaces are paying attention to AI photos",
+      "body": "Marketplace listings live and die by their photos, so it is no surprise platforms are paying closer attention to AI-generated imagery. Buyers pay for what a photo promises, and a listing whose picture does not match the delivered item is the most common shape a marketplace scam takes. Several platforms have begun addressing AI imagery in their listing policies — we do not restate those rules here, because they change and paraphrasing them from memory is how rumor spreads. The platforms guide (/platforms/) collects each platform's photo rules and reporting routes with a source link and the date we checked it. What it means in practice is the same on both sides of a deal. If you are buying, an AI photo can show an item that does not exist as pictured, so verify before you pay. If you are selling, an AI-styled photo can get flagged or disappoint the buyer at the door, even when the item itself is real."
+    },
+    {
+      "id": "limits",
+      "title": "What a check can honestly prove — and what it can't",
+      "body": "Honest detection has edges, and this checker states its own rather than hiding them. Four limits matter most when you read a result.",
+      "items": [
+        {
+          "title": "False positives are possible",
+          "body": "A professionally edited real photo, a 3D render, or a product shot taken against seamless white studio paper can trip the pixel checks. A flagged signal is a reason to look closer, not a conclusion."
+        },
+        {
+          "title": "Screenshots and re-saved files lose their metadata",
+          "body": "EXIF lives in the original file. A screenshot, a crop, or a photo re-saved by a messaging app arrives with the metadata pass largely empty, so the pixel checks carry more weight and the result is thinner. If you can, get the original photo file before you run it."
+        },
+        {
+          "title": "A clean result is not proof a photo is real",
+          "body": "The checks look for known traces. A generated image that avoids every trace on the list comes back clean. Clean means no signals found — not verified genuine."
+        },
+        {
+          "title": "No accuracy score, ever",
+          "body": "You will not find a detection rate, confidence percentage, or accuracy claim anywhere on this site, because none we could honestly stand behind exists. Signals plus uncertainty is the format."
+        }
+      ]
+    },
+    {
+      "id": "what-to-do-next",
+      "title": "If a photo looks suspect",
+      "body": "A check gives you evidence; the decision is yours. When a listing photo looks suspect, two moves cost almost nothing and settle most cases.",
+      "items": [
+        {
+          "title": "Ask the seller for specific real photos",
+          "body": "Not \"send more pictures\" — ask for the exact thing a scammer cannot produce quickly: the back of the item, a close-up of a serial number or wear mark, or the item held next to a handwritten note with your name and today's date. A real seller with the item in hand answers in minutes."
+        },
+        {
+          "title": "Run a reverse image search with Google Lens",
+          "body": "Give the same photo to Google Lens. If the identical image turns up on other sites, other sellers, or stock libraries, the listing photo is recycled — which is its own answer, whatever generated it."
+        }
+      ]
+    },
+    {
+      "id": "run-the-check",
+      "title": "Run the check now",
+      "body": "You now know what the checker reads and what its findings mean. The fastest way to finish learning is to see a result: open the checker on the home page (/), drop in the photo that raised your suspicion, pick the marketplace it is listed on, and read the signals it returns against everything above. If you also want the photo rules of the platform in full, the platforms guide holds each one, sourced and dated. Last updated: 1 June 2025."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a limit on how many photos I can check?",
+      "answer": "No. The checker is free, needs no account or login, and there is no cap on how many photos you run through it."
+    },
+    {
+      "question": "Can I use it on any image I find online?",
+      "answer": "It was built for marketplace listing photos — the kind a seller posts on Facebook Marketplace, eBay, Etsy and similar platforms. It is not a general-purpose AI detector, and the signals were tuned for listing photos, not other kinds of images."
+    }
+  ]
+}

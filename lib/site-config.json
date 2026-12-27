@@ -182,12 +182,27 @@
       "copyContractRef": "copy:9b5332d1174f6ecf32e64b607d9613623a7ec58902196db99b9689fc570e1c68",
       "verdict": "not_applicable",
       "lastModified": "2026-12-27"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "How AI Photo Detection Works for Marketplace Listings",
+      "description": "How AI photo detection works for marketplace listing photos: the visual signals, why platforms flag AI images, what detection can and cannot honestly prove.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-27",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
     {
       "label": "Photo checker",
       "href": "/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-it-works/"
     }
   ],
   "navGroups": [],
@@ -726,6 +741,10 @@
     {
       "title": "Site",
       "links": [
+        {
+          "label": "How It Works",
+          "href": "/how-it-works/"
+        },
         {
           "label": "About",
           "href": "/about/"

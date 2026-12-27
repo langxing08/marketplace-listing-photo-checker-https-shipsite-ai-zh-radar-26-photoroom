@@ -53,6 +53,10 @@ export default function AboutPage({ content, config }: PageProps) {
                 }
               >
                 <p>{inline(section.body)}</p>
+                <p>
+                  Each of these signals is explained in detail on{" "}
+                  <a href="/how-it-works/">How It Works</a>.
+                </p>
               </Section>
             );
           }
