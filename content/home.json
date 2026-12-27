@@ -2,7 +2,7 @@
   "title": "Marketplace Listing Photo Checker – Free & Instant",
   "description": "Check one listing photo in your browser: metadata, pixel checks for AI traces and marketplace photo specs, each finding with an uncertainty note. Free, no sign-up.",
   "h1": "Marketplace Listing Photo Checker",
-  "heroText": "Upload one listing photo and get a straight answer about it: the checker reads its photo metadata, looks for common AI-generated photo traces in the pixels, and compares it with the photo rules of the marketplace you're buying on. Each finding comes with a note on how certain it is and a suggested next action. It's free, needs no account, and the photo never leaves your browser.",
+  "heroText": "Upload one listing photo and get a straight answer about it: the checker reads its photo metadata, looks for common AI-generated photo traces in the pixels, and compares it with the photo rules of the marketplace you're buying on. Each finding comes with an uncertainty note and a suggested next action — free, no account, and the photo never leaves your browser.",
   "ctas": [
     {
       "label": "Check a listing photo now",
@@ -19,19 +19,19 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Pick the marketplace you're buying on, drop in the photo, and the checker runs three passes on it entirely in your browser. The full method, threshold by threshold and marketplace by marketplace, is on the [about page](/about/). Here is what each pass decides.",
+      "body": "Pick the marketplace you're buying on, drop in the photo, and the checker runs three passes on it entirely in your browser. Here is what each pass decides — the full method, threshold by threshold and marketplace by marketplace, is on the [about page](/about/).",
       "steps": [
         {
           "title": "It reads the photo metadata",
-          "body": "The checker parses the EXIF block a JPEG carries — camera data, the software that saved the file, the capture date. A software tag naming a generation tool is the clearest signal this check can give; a tag naming an editor means retouching, which is normal. A file with no camera block is reported as absent, because absence alone proves nothing."
+          "body": "The checker parses the EXIF block a JPEG carries. A software tag naming a generation tool is the clearest signal this check can give; a file with no camera block is reported as absent, because absence alone proves nothing."
         },
         {
           "title": "It looks for AI traces in the pixels",
-          "body": "Four heuristics run over a downscaled copy of the image: how much of the frame is one perfectly uniform white, whether neighbouring pixels differ less than a camera usually records, whether the lighting is blown out or too dark to read, and whether the file is too small to be a real camera photo. Every flag lists what can set it off innocently, from studio paper backdrops to heavy compression."
+          "body": "Four heuristics run over a downscaled copy of the image: uniform white, too-smooth pixels, blown-out lighting and a file too small for a real camera photo. Every flag lists what can set it off innocently."
         },
         {
           "title": "It compares the marketplace photo specs",
-          "body": "The file is measured against the photo rules of the marketplace you picked — the pixel and file-size caps each one publishes. A listing photo that misses these is rejected at upload or compressed so hard the metadata above is erased."
+          "body": "The file is measured against the pixel and file-size caps of the marketplace you picked. A listing photo that misses these is rejected at upload or compressed so hard the metadata above is erased."
         }
       ]
     },
@@ -42,41 +42,41 @@
       "items": [
         {
           "title": "No score, no accuracy claim",
-          "body": "You will not get a percentage that the photo is fake. Detecting AI images is never certain, and a confident-sounding score would just be a guess dressed up. The report counts its findings as clear, caution or fix instead."
+          "body": "You will not get a percentage that the photo is fake — a confident-sounding score would just be a guess dressed up. The report counts its findings as clear, caution or fix instead."
         },
         {
           "title": "Screenshots lose the metadata",
-          "body": "Only a JPEG carries the EXIF block this check reads; a PNG or WebP screenshot has none, and the report says so rather than pretending to look. The pixel checks still run, but they carry more of the weight alone."
+          "body": "A PNG or WebP screenshot has no EXIF block, and the report says so rather than pretending to look. The pixel checks still run, but they carry more of the weight alone."
         },
         {
           "title": "A clean result is not proof it's real",
-          "body": "A photo with no detectable AI traces may still be AI-made. The tool tells you what it can see, and what it cannot. The [about page](/about/) explains how a result is made and what shapes it."
+          "body": "A photo with no detectable AI traces may still be AI-made. The [about page](/about/) explains how a result is made and what shapes it."
         }
       ]
     },
     {
       "id": "next-steps",
       "title": "What to do if the photo looks suspect",
-      "body": "A check is the first step, not the last one. One r/isthisAI thread about a suspicious listing photo drew [2,805 comments from people trying to settle it](https://www.reddit.com/r/isthisAI/comments/1quspzw/friend_sent_me_the_marketplace_listing_thinking/) by eye. When the result gives you a concrete finding, act on it:",
+      "body": "A check is the first step, not the last one:",
       "items": [
         {
           "title": "Ask for real photos",
-          "body": "Request specific, dated photos of the item from another angle or next to a handwritten note. A seller who has the item can do this in minutes."
+          "body": "Request specific, dated photos of the item from another angle or next to a handwritten note — a seller who has the item can do this in minutes."
         },
         {
           "title": "Search the image yourself",
-          "body": "A reverse image search with Google Lens shows whether the same photo appears elsewhere, in other listings or on other sites, under different names."
+          "body": "A reverse image search with Google Lens shows whether the same photo appears elsewhere under different names."
         },
         {
           "title": "Report and use buyer protection",
-          "body": "If a photo turns out to be fake or AI-generated, report the fake listing to the platform and lean on its buyer protection. Etsy buyers raise the same concern about [AI-generated listing photos](https://www.reddit.com/r/Etsy/comments/1syvbl5/im_wondering_how_are_people_reacting_for_ai/)."
+          "body": "If a photo turns out to be fake or AI-generated, report the fake listing to the platform and lean on its buyer protection."
         }
       ]
     },
     {
       "id": "start",
       "title": "Run the check",
-      "body": "Got a listing photo open in another tab? Save it, drop it in above, pick your marketplace, and read the findings. Not holding one right now? \"Try the sample photo\" under the tool runs the same checks on a real, freely licensed product photo."
+      "body": "Got a listing photo open in another tab? Save it, drop it in above and read the findings — or press \"Try the sample photo\" under the tool to see the checks run."
     }
   ],
   "faq": [
@@ -97,12 +97,8 @@
       "answer": "No. The file is decoded and measured inside your own browser tab, and nothing is sent to a server. After a check the site records only an anonymous summary of the job — which checks ran and how they came out — never the photo itself."
     },
     {
-      "question": "Can I use the result as proof a seller scammed me?",
-      "answer": "Treat it as a reason to look closer, not as evidence. It lists what the image shows and how sure the checks are, which is enough to decide whether to ask the seller for more photos or report the listing."
-    },
-    {
       "question": "Why is the checker free?",
-      "answer": "Because everything runs inside your own browser, checking a photo costs the site nothing, so there is no account and no charge. The page keeps advertising and sponsor messages out of the tool and out of your results."
+      "answer": "Everything runs inside your own browser, so a check costs the site nothing — no account, no charge, and no ads in the tool or your results."
     }
   ],
   "schema": {
@@ -141,18 +137,10 @@
           },
           {
             "@type": "Question",
-            "name": "Can I use the result as proof a seller scammed me?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Treat it as a reason to look closer, not as evidence. It lists what the image shows and how sure the checks are, which is enough to decide whether to ask the seller for more photos or report the listing."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Why is the checker free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because everything runs inside your own browser, checking a photo costs the site nothing, so there is no account and no charge. The page keeps advertising and sponsor messages out of the tool and out of your results."
+              "text": "Everything runs inside your own browser, so a check costs the site nothing — no account, no charge, and no ads in the tool or your results."
             }
           }
         ]
