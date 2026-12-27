@@ -18,8 +18,6 @@ const primary = {
   // chrome
   skipToContent: "Skip to content",
   menuLabel: "Menu",
-  creditLead: "This site is built with",
-  creditName: "ShipSite",
   faqSectionTitle: "Questions people ask before checking a photo",
 
   // the tool
@@ -47,7 +45,6 @@ const primary = {
   errorTooLarge: "That file is {mb} MB. The checker reads photos up to 15 MB — compress the photo or ask the seller for a smaller export, then check again.",
   errorNotImage: "That file isn't a readable photo. Check it opens in your image viewer, and try the original download rather than a chat-app copy.",
   errorDecode: "This browser couldn't read that photo. Re-save it as JPEG or PNG and check again.",
-  errorEmpty: "Choose a photo first — JPG, PNG or WebP up to 15 MB.",
   retry: "Try again",
 
   // the inspection report
@@ -55,7 +52,6 @@ const primary = {
   sheetIntro: "Each finding carries an uncertainty note — this is evidence for your judgement, not a verdict.",
   verdictClear: "Clear",
   toolCtaShort: "Check a photo now",
-  brandShort: "Photo Checker",
   legalUpdated: "Last updated",
   aboutClosing: "The checker runs in your browser and asks for nothing but the photo.",
   contactFormTitle: "Write to the owner",

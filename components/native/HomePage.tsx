@@ -19,7 +19,7 @@ export default function HomePage({ content, config }: PageProps) {
   return (
     <>
       <SkipLink t={t} />
-      <SiteHeader config={config} t={t} />
+      <SiteHeader path="/" t={t} />
       <main id="main">
         <HeroTool
           id="tool"
@@ -123,7 +123,7 @@ export default function HomePage({ content, config }: PageProps) {
           <Faq items={(content.faq ?? []).map((entry) => ({ question: entry.question, answer: entry.answer }))} />
         </Section>
       </main>
-      <SiteFooter config={config} t={t} />
+      <SiteFooter path="/" t={t} />
     </>
   );
 }

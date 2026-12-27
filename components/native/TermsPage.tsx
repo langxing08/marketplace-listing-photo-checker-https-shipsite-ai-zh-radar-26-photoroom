@@ -18,7 +18,7 @@ export default function TermsPage({ content, config }: PageProps) {
         <Section id="terms-top" title={content.h1} lead={content.heroText} level={1} />
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            <div><p>{inline(section.body)}</p></div>
+            <p>{inline(section.body)}</p>
           </Section>
         ))}
         <p className="pc-policy-helper">

@@ -49,12 +49,12 @@
     "contentKey": "about",
     "title": "About Marketplace Listing Photo Checker",
     "description": "What this site does, how a check is made, what it does not do, and who runs it.",
-    "index": true,
+    "index": false,
     "canonical": "/about/",
     "navLabel": "About",
     "role": "about",
     "routeArchetype": "article_guide",
-    "indexPolicy": "index",
+    "indexPolicy": "noindex",
     "publicExposure": true,
     "routeCompositionRequired": true,
     "compositionIdOrTemplateFamily": "route:/about/",
@@ -159,11 +159,11 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Cookie Policy",
-    "description": "Cookie Policy for Marketplace Listing Photo Checker: data practices, commitments, and how to reach the operator.",
+    "title": "Cookie Notice",
+    "description": "This site uses no advertising or tracking cookies.",
     "index": false,
     "canonical": "/cookies/",
-    "navLabel": "Cookie Policy",
+    "navLabel": "Cookie Notice",
     "routeArchetype": "legal",
     "indexPolicy": "noindex",
     "publicExposure": true,
@@ -188,14 +188,6 @@
   {
     "label": "Photo checker",
     "href": "/"
-  },
-  {
-    "label": "About",
-    "href": "/about/"
-  },
-  {
-    "label": "Contact",
-    "href": "/contact/"
   }
 ],
   "navGroups": [],
@@ -743,7 +735,7 @@
         "href": "/terms/"
       },
       {
-        "label": "Cookie Policy",
+        "label": "Cookie Notice",
         "href": "/cookies/"
       }
     ]

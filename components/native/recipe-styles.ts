@@ -65,12 +65,6 @@ a{color:var(--accent)}
 .pc-ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 .pc-held .pc-remove{margin-left:.35rem}
 .pc-error{margin:.9rem 0 0;padding:.8rem 1rem;border:1px solid var(--bad);border-radius:var(--radius);background:var(--bad-soft);color:var(--bad-ink);font-size:.95rem}
-/* The run button before a photo is chosen: the kit's own not-ready look, kept without aria-disabled so a press still answers. */
-.pc-notready{opacity:.55;cursor:not-allowed}
-.pc-notready:hover,.pc-notready:active{filter:none}
-.ss-primary{transition:filter .15s ease}
-.ss-primary:hover{filter:brightness(1.07)}
-.ss-primary:active{filter:brightness(.9)}
 .pc-retry{background:none;border:0;padding:2px 0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
 .pc-sample{margin:1rem 0 0;text-align:center}
 .pc-sample-link{background:none;border:0;padding:8px 4px;font:inherit;font-size:.95rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
@@ -84,26 +78,25 @@ a{color:var(--accent)}
 .pc-progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease-out}
 
 /* The inspection report: the page's one rich moment */
-.pc-sheet{display:grid;gap:.7rem;padding:1rem;border:1px solid var(--control-line);border-radius:var(--radius-large);background:var(--surface);animation:pc-in .3s ease-out both}
- [data-capability="listing-photo-check"][data-state="success"] .ss-drop{min-height:17rem}
+.pc-sheet{display:grid;gap:.9rem;padding:1.15rem;border:1px solid var(--control-line);border-radius:var(--radius-large);background:var(--surface);animation:pc-in .3s ease-out both}
 @keyframes pc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pc-sheet-head{display:flex;gap:1rem;align-items:flex-start;justify-content:space-between}
 .pc-sheet-kicker{margin:0;font-weight:600;color:var(--text-soft);font-size:.92rem}
 .pc-sheet-verdict{margin:.2rem 0 0;font-family:var(--font-display);font-size:1.3rem;line-height:1.25;font-weight:600}
 .pc-thumb{width:84px;height:84px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--control-line);flex:none}
 .pc-sheet-note{margin:0;font-size:.92rem;color:var(--text-soft)}
-.pc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.35rem .9rem;margin:0;padding:.55rem .9rem;background:var(--surface-alt);border-radius:var(--radius)}
+.pc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.4rem 1.25rem;margin:0;padding:.7rem 1rem;background:var(--surface-alt);border-radius:var(--radius)}
 .pc-meta>div{display:flex;gap:.5rem;align-items:baseline;min-width:0}
 .pc-meta dt{font-size:.85rem;color:var(--text-soft);flex:none}
 .pc-meta dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.pc-findings{list-style:none;display:grid;gap:.6rem;margin:0;padding:0 .35rem 0 0;max-height:12.5rem;overflow-y:auto;scrollbar-width:thin}
+.pc-findings{list-style:none;display:grid;gap:.6rem;margin:0;padding:0}
 .pc-finding{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;background:var(--surface-alt);border-radius:var(--radius)}
 .pc-finding .verdict-chip{flex:none;margin-top:2px}
 .pc-finding-body{display:grid;gap:.3rem;min-width:0}
 .pc-finding-body strong{font-size:1rem}
 .pc-finding-body p{margin:0;font-size:.95rem;color:var(--text-soft)}
 .pc-finding-uncertainty span,.pc-finding-action span{font-weight:700;color:var(--text)}
-.pc-recommend{display:grid;gap:.3rem;padding:.7rem 1rem;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--accent-line)}
+.pc-recommend{display:grid;gap:.3rem;padding:.95rem 1.1rem;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--accent-line)}
 .pc-recommend strong{font-size:.95rem;color:var(--accent)}
 .pc-recommend p{margin:0;font-size:1rem}
 .pc-sample-credit{margin:0;font-size:.85rem;color:var(--text-soft)}
@@ -112,7 +105,6 @@ a{color:var(--accent)}
 .pc-figure{margin:0;display:grid;gap:.55rem}
 .pc-figure img{width:100%;height:auto;border-radius:var(--radius-large);border:1px solid var(--control-line)}
 .pc-figure figcaption{font-size:.85rem;color:var(--text-soft);overflow-wrap:anywhere}
-.pc-figure figcaption a,.pc-sample-credit a,.pc-policy-helper a{text-decoration:underline;text-underline-offset:2px}
 .pc-figure figcaption a{overflow-wrap:anywhere}
 
 /* Guidance cards led by a verdict chip (next steps) */
@@ -137,16 +129,4 @@ a{color:var(--accent)}
 /* Legal pages: the restated date and the helper line at the end */
 .pc-policy-date{margin:0;display:inline-flex;gap:.45rem;align-items:baseline;padding:6px 14px;border-radius:999px;background:var(--surface-alt);font-size:.9rem;color:var(--text-soft);font-variant-numeric:tabular-nums}
 .pc-policy-helper{display:flex;flex-wrap:wrap;gap:.25rem .5rem;align-items:baseline;margin:1.2rem 0 0;font-size:.95rem;color:var(--text-soft)}
-
-/* Header on phones: the kit hides the nav below 60rem and shows the menu —
-   the same widths swap the long wordmark for the short one, and below 26rem
-   the row's CTA steps aside (the tool's own primary button is on screen). */
-.ss-brand-short{display:none}
-@container ss-nav (width < 60rem){
-  .ss-brand-full{display:none}
-  .ss-brand-short{display:inline}
-}
-@container ss-nav (width < 26rem){
-  .ss-header-actions > .ss-primary{display:none}
-}
 `;
