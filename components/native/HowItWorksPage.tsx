@@ -32,7 +32,6 @@ export default function HowItWorksPage({ content, config }: PageProps) {
             return (
               <Section key={section.id} id={section.id} title={section.title}>
                 <p>{inline(section.body)}</p>
-                <p>{inline(section.body)}</p>
                 <Points
                   items={(section.items ?? []).map((item) => ({ title: item.title, text: item.body }))}
                   ordered={POINT_SECTIONS[section.id]}
