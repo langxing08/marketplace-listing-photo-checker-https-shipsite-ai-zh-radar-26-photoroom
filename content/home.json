@@ -2,7 +2,7 @@
   "title": "Marketplace Listing Photo Checker – Free & Instant",
   "description": "Check one listing photo in your browser: metadata, pixel checks for AI traces and marketplace photo specs, each finding with an uncertainty note. Free, no sign-up.",
   "h1": "Marketplace Listing Photo Checker",
-  "heroText": "Upload one listing photo and get a straight answer about it: the checker reads its photo metadata, looks for common AI-generated photo traces in the pixels, and compares it with the photo rules of the marketplace you're buying on. Each finding comes with an uncertainty note and a suggested next action — free, no account, and the photo never leaves your browser.",
+  "heroText": "Upload one listing photo and get a straight answer about it: the checker reads its photo metadata, looks for common AI-generated photo traces in the pixels, and compares it with the photo rules of thirteen marketplaces at once, including the one you're buying on. Each finding comes with an uncertainty note and a suggested next action — free, no account, and the photo never leaves your browser.",
   "ctas": [
     {
       "label": "Check a listing photo now",
@@ -31,7 +31,7 @@
         },
         {
           "title": "It compares the marketplace photo specs",
-          "body": "The file is measured against the pixel and file-size caps of the marketplace you picked. A listing photo that misses these is rejected at upload or compressed so hard the metadata above is erased."
+          "body": "The file is measured against the pixel and file-size rules of all thirteen supported marketplaces at once, and the report shows every platform's verdict in one table: pass, caution, fix, or guidance where a platform publishes no official spec. A transparent PNG gets a caution, because Etsy renders transparency black. The marketplace you picked is explained in detail below the table."
         }
       ]
     },
@@ -90,7 +90,11 @@
     },
     {
       "question": "Which marketplaces does the checker know?",
-      "answer": "Four, with the photo rules each publishes: eBay, Etsy, Facebook Marketplace and Amazon. The picker defaults to eBay. The same photo can pass one marketplace's specs and fail another's, because the caps differ — Etsy's 1 MB is by far the tightest."
+      "answer": "Thirteen: eBay, Etsy, Facebook Marketplace, Amazon, Walmart Marketplace, TikTok Shop, Shopify, Google Shopping, Poshmark, Mercari, Depop, Allegro and Bonanza. The picker defaults to Etsy. For platforms that publish no official photo spec — TikTok Shop, Google Shopping, Poshmark, Mercari, Depop and Bonanza — the checker shows guidance at practical levels instead of a hard pass or fail. The same photo can pass one marketplace's specs and fail another's, because the caps differ — Etsy's 1 MB is by far the tightest."
+    },
+    {
+      "question": "Does passing the checks guarantee the marketplace approves my photo?",
+      "answer": "No. Passing the technical checks is not marketplace approval: each platform's photo rules vary by category and change over time, and a reviewer can still reject a technically perfect photo. The checker also cannot see watermarks, text or props, which need a human eye. Verify the current requirements in the seller portal before you list."
     },
     {
       "question": "Does my photo get uploaded anywhere?",

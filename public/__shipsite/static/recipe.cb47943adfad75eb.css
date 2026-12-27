@@ -43,6 +43,7 @@ a{color:var(--accent)}
 .verdict-chip[data-verdict="clear"]{background:var(--accent);color:var(--on-accent)}
 .verdict-chip[data-verdict="caution"]{background:var(--caution-soft);color:var(--caution-ink)}
 .verdict-chip[data-verdict="fix"]{background:var(--bad-soft);color:var(--bad-ink)}
+.verdict-chip[data-verdict="guidance"]{background:var(--surface-alt);color:var(--text-soft);border:1px solid var(--line)}
 
 /* The checker's controls */
 .pc-specline{margin:.4rem 0 0;font-size:var(--step--1,.9rem);color:var(--text-soft)}
@@ -107,6 +108,19 @@ a{color:var(--accent)}
 .pc-recommend strong{font-size:.9rem;color:var(--accent)}
 .pc-recommend p{margin:0;font-size:.85rem;line-height:1.4}
 .pc-sample-credit{margin:0;font-size:.8rem;color:var(--text-soft)}
+
+/* The per-marketplace table: every supported platform's verdict at once */
+.pc-mkt{display:grid;gap:.4rem;margin:0}
+.pc-mkt-title{margin:0;font-size:1rem}
+.pc-mkt-table{width:100%;border-collapse:collapse;font-size:.82rem;line-height:1.4}
+.pc-mkt-table th,.pc-mkt-table td{padding:.3rem .45rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.pc-mkt-table thead th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-soft)}
+.pc-mkt-table tbody th{font-weight:600;overflow-wrap:anywhere}
+.pc-mkt-table .verdict-chip{min-height:20px;font-size:11.5px;padding:0 8px}
+.pc-mkt-note{margin:0;font-size:.8rem;color:var(--text-soft)}
+.pc-notchecked{display:grid;gap:.3rem;padding:.6rem .8rem;border-radius:var(--radius);background:var(--surface-alt)}
+.pc-notchecked h3{margin:0;font-size:.95rem}
+.pc-notchecked p{margin:0;font-size:.85rem;line-height:1.45;color:var(--text-soft)}
 
 /* Figures and their credits (the sample photo, evidence pictures) */
 .pc-figure{margin:0;display:grid;gap:.55rem}

@@ -11,14 +11,17 @@ import { Dropzone, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import {
   MARKETPLACES,
+  allMarketplaceRows,
   checkPhoto,
   formatFromMime,
   readExif,
   type ExifInfo,
   type MarketplaceId,
+  type MarketplaceRow,
   type MarketplaceRules,
   type PixelStats,
   type PhotoReport,
+  type RowStatus,
 } from "@/lib/photo-check";
 
 const MAX_BYTES = 15 * 1024 * 1024;
@@ -33,7 +36,8 @@ type Held = {
   exif?: ExifInfo;
   stats?: PixelStats;
   report?: PhotoReport;
-  isSample: boolean;
+    rows?: MarketplaceRow[];
+    isSample: boolean;
   /** Set when the picked file cannot be checked (oversize, not an image): the file is held so the primary action stays enabled and surfaces the rejection on press. */
   reject?: { code: string; message: string };
 };
@@ -68,12 +72,14 @@ async function measure(file: File): Promise<Measured> {
     let whiteCount = 0;
     let edgeSum = 0;
     let samples = 0;
+    let alphaCount = 0;
     for (let y = 0; y < ch; y += 2) {
       for (let x = 0; x < cw; x += 2) {
         const i = (y * cw + x) * 4;
         const r = data[i];
         const g = data[i + 1];
         const b = data[i + 2];
+        if (data[i + 3] < 250) alphaCount += 1;
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
         lumSum += lum(i);
@@ -94,6 +100,7 @@ async function measure(file: File): Promise<Measured> {
         exactWhiteRatio: whiteCount / samples,
         edgeEnergy: edgeSum / samples,
         samples,
+        hasAlpha: alphaCount / samples > 0.005,
       },
     };
   } finally {
@@ -137,17 +144,16 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
       const measured = await measure(next.file);
       await tick(formatMessage(t.stagePixels, {}), 68);
       await tick(formatMessage(t.stageSpecs, { name: mkt.name }), 88);
-      const report = checkPhoto(
-        {
-          width: measured.width,
-          height: measured.height,
-          bytes: next.file.size,
-          mime: next.file.type,
-          exif,
-          stats: measured.stats,
-        },
-        mkt,
-      );
+      const facts = {
+        width: measured.width,
+        height: measured.height,
+        bytes: next.file.size,
+        mime: next.file.type,
+        exif,
+        stats: measured.stats,
+      };
+      const report = checkPhoto(facts, mkt);
+      const rows = allMarketplaceRows(facts);
       if (urlRef.current && urlRef.current !== next.url) URL.revokeObjectURL(urlRef.current);
       urlRef.current = next.url;
       setHeld({
@@ -160,6 +166,7 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
         exif,
         stats: measured.stats,
         report,
+        rows,
         isSample,
       });
       setStage({ label: "", value: 100 });
@@ -213,20 +220,15 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
       ) {
         return current;
       }
-      return {
-        ...current,
-        report: checkPhoto(
-          {
-            width: current.width,
-            height: current.height,
-            bytes: current.bytes,
-            mime: current.mime,
-            exif: current.exif,
-            stats: current.stats,
-          },
-          nextRules,
-        ),
+      const facts = {
+        width: current.width,
+        height: current.height,
+        bytes: current.bytes,
+        mime: current.mime,
+        exif: current.exif,
+        stats: current.stats,
       };
+      return { ...current, report: checkPhoto(facts, nextRules), rows: allMarketplaceRows(facts) };
     });
   };
 
@@ -298,6 +300,15 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
         : formatMessage(t.summaryAllClear, { name: report.marketplace.name })
     : "";
 
+  const statusLabel = (status: RowStatus): string =>
+    status === "pass"
+      ? t.statusPass
+      : status === "warn"
+        ? t.statusWarn
+        : status === "guidance"
+          ? t.statusGuidance
+          : t.statusFail;
+
   return (
     <div
       data-capability="listing-photo-check"
@@ -327,7 +338,7 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
             </select>
           </Field>
           <p className="pc-specline">
-            {formatMessage(t.specLine, {
+            {formatMessage(rules.minPxGuidance && rules.maxMBGuidance ? t.specLineGuidance : t.specLine, {
               name: rules.name,
               minPx: formatNumber(rules.minPx, "en"),
               formats: rules.formats.join(", "),
@@ -456,6 +467,45 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
               <dd>{report.marketplace.name}</dd>
             </div>
           </dl>
+          {held.rows && held.rows.length > 0 ? (
+            <section className="pc-mkt" aria-label={t.mktTableTitle}>
+              <h3 className="pc-mkt-title">{t.mktTableTitle}</h3>
+              <table className="pc-mkt-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{t.colMarketplace}</th>
+                    <th scope="col">{t.colResult}</th>
+                    <th scope="col">{t.colDetail}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {held.rows.map((row) => (
+                    <tr key={row.id} data-row={row.status}>
+                      <th scope="row">{row.name}</th>
+                      <td>
+                        <span
+                          className="verdict-chip"
+                          data-verdict={
+                            row.status === "pass"
+                              ? "clear"
+                              : row.status === "warn"
+                                ? "caution"
+                                : row.status === "guidance"
+                                  ? "guidance"
+                                  : "fix"
+                          }
+                        >
+                          {statusLabel(row.status)}
+                        </span>
+                      </td>
+                      <td>{row.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="pc-mkt-note">{t.mktTableNote}</p>
+            </section>
+          ) : null}
           <ol className="pc-findings">
             {report.findings.map((finding, index) => (
               <li key={index} className="pc-finding" data-kind={finding.kind}>
@@ -484,6 +534,11 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
             <strong>{t.recommendLabel}</strong>
             <p>{report.recommendation}</p>
           </div>
+          <section className="pc-notchecked">
+            <h3>{t.notCheckedTitle}</h3>
+            <p>{t.notChecked}</p>
+            <p className="pc-mkt-note">{t.notApproval}</p>
+          </section>
           {held.isSample ? (
             <p className="pc-sample-credit">{formatMessage(t.sampleCredit, { credit: sampleCredit })}</p>
           ) : null}

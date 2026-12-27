@@ -14,23 +14,54 @@ export type Finding = {
   action?: string;
 };
 
-export type MarketplaceId = "ebay" | "etsy" | "facebook" | "amazon";
+export type MarketplaceId =
+  | "ebay"
+  | "etsy"
+  | "facebook"
+  | "amazon"
+  | "walmart"
+  | "tiktok"
+  | "shopify"
+  | "google"
+  | "poshmark"
+  | "mercari"
+  | "depop"
+  | "allegro"
+  | "bonanza";
 
 export type MarketplaceRules = {
   id: MarketplaceId;
   name: string;
-  /** Minimum resolution in px on the shorter side. */
+  /** Minimum resolution in px on the shorter side. Hard rule where the marketplace publishes one; warn-only guidance otherwise. */
   minPx: number;
-  /** Maximum file size in MB the listing page accepts. */
+  /** Maximum file size in MB the listing page accepts. Hard rule where the marketplace publishes one; warn-only guidance otherwise. */
   maxMB: number;
   formats: string[];
+  /** True when the pixel minimum is guidance, not a published hard rule: the check warns but never fails. */
+  minPxGuidance?: boolean;
+  /** True when the size cap is guidance, not a published hard rule: the check warns but never fails. */
+  maxMBGuidance?: boolean;
 };
 
+// Figures a photo must clear to upload cleanly. Hard rules come from what the
+// marketplace publishes for listing photos (re-checked against competitor
+// preflight tools in December 2026); platforms that publish no official pixel
+// or size spec get guidance instead — the check warns at a practical level and
+// never emits a fail, because inventing a hard threshold would be dishonest.
 export const MARKETPLACES: MarketplaceRules[] = [
   { id: "ebay", name: "eBay", minPx: 500, maxMB: 7, formats: ["JPEG", "PNG"] },
   { id: "etsy", name: "Etsy", minPx: 2000, maxMB: 1, formats: ["JPEG", "PNG", "GIF"] },
   { id: "facebook", name: "Facebook Marketplace", minPx: 500, maxMB: 4, formats: ["JPEG", "PNG"] },
   { id: "amazon", name: "Amazon", minPx: 1000, maxMB: 10, formats: ["JPEG", "PNG", "TIFF"] },
+  { id: "walmart", name: "Walmart Marketplace", minPx: 500, maxMB: 5, formats: ["JPEG", "PNG"] },
+  { id: "allegro", name: "Allegro", minPx: 500, maxMB: 16, formats: ["JPEG", "PNG"], maxMBGuidance: true },
+  { id: "shopify", name: "Shopify", minPx: 2048, maxMB: 20, formats: ["JPEG", "PNG", "WebP", "GIF"], minPxGuidance: true },
+  { id: "tiktok", name: "TikTok Shop", minPx: 600, maxMB: 5, formats: ["JPEG", "PNG", "WebP"], minPxGuidance: true, maxMBGuidance: true },
+  { id: "google", name: "Google Shopping", minPx: 600, maxMB: 10, formats: ["JPEG", "PNG", "WebP", "GIF"], minPxGuidance: true, maxMBGuidance: true },
+  { id: "poshmark", name: "Poshmark", minPx: 600, maxMB: 8, formats: ["JPEG", "PNG"], minPxGuidance: true, maxMBGuidance: true },
+  { id: "mercari", name: "Mercari", minPx: 600, maxMB: 10, formats: ["JPEG", "PNG"], minPxGuidance: true, maxMBGuidance: true },
+  { id: "depop", name: "Depop", minPx: 600, maxMB: 8, formats: ["JPEG", "PNG"], minPxGuidance: true, maxMBGuidance: true },
+  { id: "bonanza", name: "Bonanza", minPx: 600, maxMB: 5, formats: ["JPEG", "PNG", "GIF"], minPxGuidance: true, maxMBGuidance: true },
 ];
 
 export type ExifInfo = {
@@ -51,6 +82,8 @@ export type PixelStats = {
   edgeEnergy: number;
   /** How many pixels the stats sampled. */
   samples: number;
+  /** True when the decoded frame has visible transparency (alpha below full). PNG and WebP carry it; a JPEG never does. */
+  hasAlpha: boolean;
 };
 
 export type PhotoFacts = {
@@ -261,6 +294,18 @@ export function checkPhoto(facts: PhotoFacts, rules: MarketplaceRules): PhotoRep
     });
   }
 
+  // 2b. Transparency: a PNG with a real alpha channel. Etsy renders transparent
+  // PNGs on black, which makes the listing look broken.
+  if (facts.stats.hasAlpha) {
+    findings.push({
+      kind: "warn",
+      title: "The photo carries transparency (alpha channel)",
+      detail: "The file keeps see-through pixels, the way a background-removed PNG does. Some marketplaces handle that; Etsy renders transparent PNGs on black, which makes the listing look broken.",
+      uncertainty: "A flattened copy of the same photo would not show this, so a clear result proves nothing.",
+      action: "Flatten the photo onto plain white and save as JPEG before listing.",
+    });
+  }
+
   // 3. The marketplace's own photo rules.
   if (!rules.formats.includes(format)) {
     findings.push({
@@ -279,34 +324,58 @@ export function checkPhoto(facts: PhotoFacts, rules: MarketplaceRules): PhotoRep
     });
   }
   if (mb > rules.maxMB) {
-    findings.push({
-      kind: "fail",
-      title: `${mb.toFixed(1)} MB is over ${rules.name}'s ${rules.maxMB} MB cap`,
-      detail: `${rules.name} accepts listing photos up to ${rules.maxMB} MB. Larger files get rejected at upload or compressed hard, which can erase the metadata the checks above read.`,
-      uncertainty: "The cap is the listing page's limit, not a quality judgement.",
-      action: "Compress to JPEG at about 90% quality — that keeps detail while fitting the cap.",
-    });
+    findings.push(
+      rules.maxMBGuidance
+        ? {
+            kind: "warn",
+            title: `${mb.toFixed(1)} MB sits over the practical ${rules.maxMB} MB level for ${rules.name}`,
+            detail: `${rules.name} publishes no official file-size cap, so this is a practical level, not a published rule. Very large files can still upload but may be compressed hard on the listing page.`,
+            uncertainty: "This is guidance, not a spec — sizes vary by category and change over time.",
+            action: "Verify the current cap in the seller portal before uploading.",
+          }
+        : {
+            kind: "fail",
+            title: `${mb.toFixed(1)} MB is over ${rules.name}'s ${rules.maxMB} MB cap`,
+            detail: `${rules.name} accepts listing photos up to ${rules.maxMB} MB. Larger files get rejected at upload or compressed hard, which can erase the metadata the checks above read.`,
+            uncertainty: "The cap is the listing page's limit, not a quality judgement.",
+            action: "Compress to JPEG at about 90% quality — that keeps detail while fitting the cap.",
+          },
+    );
   } else {
     findings.push({
       kind: "ok",
       title: `File size fits ${rules.name} (${mb.toFixed(2)} MB of ${rules.maxMB} MB)`,
-      detail: `${rules.name} accepts listing photos up to ${rules.maxMB} MB.`,
+      detail: rules.maxMBGuidance
+        ? `${rules.name} publishes no official cap; this file sits under the practical ${rules.maxMB} MB level.`
+        : `${rules.name} accepts listing photos up to ${rules.maxMB} MB.`,
       uncertainty: "Very small files carry less evidence, whatever the cap allows.",
     });
   }
   if (minSide < rules.minPx) {
-    findings.push({
-      kind: "fail",
-      title: `Resolution ${facts.width}×${facts.height} is below ${rules.name}'s ${rules.minPx} px minimum`,
-      detail: `${rules.name} wants listing photos at least ${rules.minPx} px on the shorter side. At ${minSide} px this one will look soft on the listing page and may be rejected.`,
-      uncertainty: "Cropped screenshots of real photos land here too — the number proves the file, not the photo.",
-      action: "Ask the seller for the original, full-size photo.",
-    });
+    findings.push(
+      rules.minPxGuidance
+        ? {
+            kind: "warn",
+            title: `Resolution ${facts.width}×${facts.height} sits under the practical ${rules.minPx} px level for ${rules.name}`,
+            detail: `${rules.name} publishes no official pixel minimum, so this is a practical level competitor preflight tools use. Below it the photo may look soft, but it is not a published rule and the check never fails on it.`,
+            uncertainty: "This is guidance, not a spec — verify what the seller portal currently asks for.",
+            action: "Aim for the practical level or better, then verify in the seller portal.",
+          }
+        : {
+            kind: "fail",
+            title: `Resolution ${facts.width}×${facts.height} is below ${rules.name}'s ${rules.minPx} px minimum`,
+            detail: `${rules.name} wants listing photos at least ${rules.minPx} px on the shorter side. At ${minSide} px this one will look soft on the listing page and may be rejected.`,
+            uncertainty: "Cropped screenshots of real photos land here too — the number proves the file, not the photo.",
+            action: "Ask the seller for the original, full-size photo.",
+          },
+    );
   } else {
     findings.push({
       kind: "ok",
-      title: `Resolution clears ${rules.name}'s ${rules.minPx} px minimum (${facts.width}×${facts.height})`,
-      detail: `${rules.name} asks for at least ${rules.minPx} px on the shorter side; this photo has ${minSide} px.`,
+      title: `Resolution clears ${rules.name}'s ${rules.minPx} px level (${facts.width}×${facts.height})`,
+      detail: rules.minPxGuidance
+        ? `${rules.name} publishes no official minimum; this photo clears the practical ${rules.minPx} px level on the shorter side.`
+        : `${rules.name} asks for at least ${rules.minPx} px on the shorter side; this photo has ${minSide} px.`,
       uncertainty: "A big canvas can still hold a small, upscaled photo — the smooth-texture check above catches that.",
     });
   }
@@ -315,6 +384,60 @@ export function checkPhoto(facts: PhotoFacts, rules: MarketplaceRules): PhotoRep
   const cautions = findings.filter((f) => f.kind === "warn").length;
   const fixes = findings.filter((f) => f.kind === "fail").length;
   return { findings, clears, cautions, fixes, recommendation: recommend(findings, rules), marketplace: rules };
+}
+
+export type RowStatus = "pass" | "warn" | "fail" | "guidance";
+
+export type MarketplaceRow = {
+  id: MarketplaceId;
+  name: string;
+  status: RowStatus;
+  /** One short sentence on what the check saw against this marketplace's rules. */
+  detail: string;
+};
+
+/** One row per supported marketplace for the photo's measured facts, so the
+ *  tool can show every platform's verdict at once. A platform whose only rules
+ *  are guidance (no published pixel or size spec) never shows "fail": its row
+ *  reads "guidance — verify in the seller portal". */
+export function allMarketplaceRows(facts: PhotoFacts): MarketplaceRow[] {
+  const format = formatFromMime(facts.mime);
+  const mb = facts.bytes / (1024 * 1024);
+  const minSide = Math.min(facts.width, facts.height);
+  return MARKETPLACES.map((rules) => {
+    const sizeOver = mb > rules.maxMB;
+    const pxUnder = minSide < rules.minPx;
+    const formatBad = !rules.formats.includes(format);
+    const onlyGuidance = Boolean(rules.minPxGuidance) && Boolean(rules.maxMBGuidance);
+
+    const facts_ = `${minSide} px shorter side, ${mb.toFixed(1)} MB, ${format}`;
+    let status: RowStatus;
+    let detail: string;
+    if (formatBad) {
+      status = "fail";
+      detail = `${format} is not on ${rules.name}'s accepted list (${joinFormats(rules.formats)}).`;
+    } else if ((sizeOver && !rules.maxMBGuidance) || (pxUnder && !rules.minPxGuidance)) {
+      status = "fail";
+      detail = sizeOver
+        ? `${mb.toFixed(1)} MB is over ${rules.name}'s ${rules.maxMB} MB cap.`
+        : `${minSide} px is below ${rules.name}'s ${rules.minPx} px minimum.`;
+    } else if (onlyGuidance) {
+      status = "guidance";
+      detail =
+        sizeOver || pxUnder
+          ? `Practical level not met (${facts_}); ${rules.name} publishes no official spec — guidance — verify in the seller portal.`
+          : `Practical level met (${facts_}) against no published spec — guidance — verify in the seller portal.`;
+    } else if (sizeOver || pxUnder) {
+      status = "warn";
+      detail = sizeOver
+        ? `${mb.toFixed(1)} MB sits over the practical ${rules.maxMB} MB level (published: none); verify in the seller portal.`
+        : `${minSide} px sits under the practical ${rules.minPx} px level (published minimum: none); verify in the seller portal.`;
+    } else {
+      status = "pass";
+      detail = `${facts_} all sit inside ${rules.name}'s published rules.`;
+    }
+    return { id: rules.id, name: rules.name, status, detail };
+  });
 }
 
 function recommend(findings: Finding[], rules: MarketplaceRules): string {

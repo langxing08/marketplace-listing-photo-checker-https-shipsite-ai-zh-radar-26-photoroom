@@ -27,6 +27,8 @@ const primary = {
   dropHint: "JPEG, PNG or WebP, up to 15 MB. The photo never leaves your device.",
   choosePhoto: "Choose a photo",
   specLine: "{name} photo rules: at least {minPx} px on the shorter side, {formats}, up to {mb} MB.",
+  specLineGuidance:
+    "{name} publishes no official photo spec. Practical levels: about {minPx} px on the shorter side, {formats}, around {mb} MB. The checker warns but never fails on these — verify in the seller portal.",
   analyze: "Analyze photo",
   working: "Checking…",
   removePhoto: "Remove photo",
@@ -51,6 +53,16 @@ const primary = {
   sheetTitle: "Inspection report",
   sheetIntro: "Each finding carries an uncertainty note — this is evidence for your judgement, not a verdict.",
   verdictClear: "Clear",
+  mktTableTitle: "This photo against every supported marketplace",
+  colMarketplace: "Marketplace",
+  colResult: "Result",
+  colDetail: "Detail",
+  statusPass: "Pass",
+  statusWarn: "Watch",
+  statusFail: "Fix",
+  statusGuidance: "Guidance",
+  mktTableNote:
+    "Guidance rows: the platform publishes no official photo spec, so these compare a practical level and can only warn. Verify in the seller portal.",
   toolCtaShort: "Check a photo now",
   legalUpdated: "Last updated",
   aboutClosing: "The checker runs in your browser and asks for nothing but the photo.",
@@ -72,6 +84,11 @@ const primary = {
   uncertaintyLabel: "Uncertainty:",
   nextLabel: "Next:",
   recommendLabel: "Recommended next step",
+  notCheckedTitle: "What this check does not look at",
+  notChecked:
+    "The checker reads pixels and file metadata only. It cannot see watermarks, overlaid or garbled text, props, or the scene around the item — those need a human eye. Look at the photo yourself before you trust a listing.",
+  notApproval:
+    "Passing these checks is not marketplace approval. Photo rules vary by category and change over time; verify the current requirements in the seller portal before you list.",
   summaryFixes: "{n} {word} needed against {name}'s photo rules",
   summaryCautions: "{n} cautions on how the photo was made",
   summaryAllClear: "Meets {name}'s photo rules; nothing here says it is AI-made",
