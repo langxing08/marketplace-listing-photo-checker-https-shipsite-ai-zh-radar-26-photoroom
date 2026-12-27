@@ -19,19 +19,19 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Pick the marketplace you're buying on, drop in the photo, and the checker runs three passes on it entirely in your browser. Here is what each one reads.",
+      "body": "Pick the marketplace you're buying on, drop in the photo, and the checker runs three passes on it entirely in your browser. The full method, threshold by threshold and marketplace by marketplace, is on the [about page](/about/). Here is what each pass decides.",
       "steps": [
         {
           "title": "It reads the photo metadata",
-          "body": "The checker parses the EXIF block a JPEG carries: camera make and model, the software that saved the file, and the original capture date. A software tag naming a generation tool — Midjourney, DALL·E, Firefly and the rest on the tool's list — is the clearest signal this check can give. A tag naming an editor such as Photoshop, Canva or PhotoRoom means the photo was retouched, which is normal, but background-erase tools sit on the same list. A file with no camera data — the usual state after a screenshot or a chat-app download — is reported as absent, plainly, because absence alone proves nothing."
+          "body": "The checker parses the EXIF block a JPEG carries — camera data, the software that saved the file, the capture date. A software tag naming a generation tool is the clearest signal this check can give; a tag naming an editor means retouching, which is normal. A file with no camera block is reported as absent, because absence alone proves nothing."
         },
         {
           "title": "It looks for AI traces in the pixels",
-          "body": "Four heuristics run over a downscaled copy of the image: whether more than about 28% of the frame is one perfectly uniform white (AI product shots and 3D renders fill backgrounds with identical white; a real camera always leaves faint sensor noise), whether neighbouring pixels differ less than a camera usually records (generated and heavily upscaled photos paint waxy, grain-free textures), whether the lighting is blown out or too dark for the checks to read, and whether the file is under 30 KB — thumbnail or screenshot territory. Every flag lists what can set it off innocently, from studio paper backdrops to heavy compression."
+          "body": "Four heuristics run over a downscaled copy of the image: how much of the frame is one perfectly uniform white, whether neighbouring pixels differ less than a camera usually records, whether the lighting is blown out or too dark to read, and whether the file is too small to be a real camera photo. Every flag lists what can set it off innocently, from studio paper backdrops to heavy compression."
         },
         {
           "title": "It compares the marketplace photo specs",
-          "body": "The file is measured against the photo rules of the marketplace you picked: eBay takes 500 px on the shorter side and 7 MB as JPEG or PNG, Etsy wants 2000 px and 1 MB as JPEG, PNG or GIF, Facebook Marketplace 500 px and 4 MB, Amazon 1000 px and 10 MB as JPEG, PNG or TIFF. A listing photo that misses these is rejected at upload or compressed so hard the metadata above is erased. Each finding lands on its own line with an uncertainty note, because no single check settles a photo's origin on its own."
+          "body": "The file is measured against the photo rules of the marketplace you picked — the pixel and file-size caps each one publishes. A listing photo that misses these is rejected at upload or compressed so hard the metadata above is erased."
         }
       ]
     },
@@ -57,7 +57,7 @@
     {
       "id": "next-steps",
       "title": "What to do if the photo looks suspect",
-      "body": "A check is the first step, not the last one. Buyers deal with this exact problem in public: one thread on r/isthisAI about a suspicious listing photo drew [2,805 comments from people trying to settle it](https://www.reddit.com/r/isthisAI/comments/1quspzw/friend_sent_me_the_marketplace_listing_thinking/) by eye. When the result gives you a concrete finding, act on it:",
+      "body": "A check is the first step, not the last one. One r/isthisAI thread about a suspicious listing photo drew [2,805 comments from people trying to settle it](https://www.reddit.com/r/isthisAI/comments/1quspzw/friend_sent_me_the_marketplace_listing_thinking/) by eye. When the result gives you a concrete finding, act on it:",
       "items": [
         {
           "title": "Ask for real photos",
@@ -69,14 +69,14 @@
         },
         {
           "title": "Report and use buyer protection",
-          "body": "If a marketplace photo turns out to be fake or AI-generated, report the fake listing to the platform and lean on its buyer protection when the item arrives not as pictured. Etsy buyers raise the same concern about [AI-generated listing photos](https://www.reddit.com/r/Etsy/comments/1syvbl5/im_wondering_how_are_people_reacting_for_ai/)."
+          "body": "If a photo turns out to be fake or AI-generated, report the fake listing to the platform and lean on its buyer protection. Etsy buyers raise the same concern about [AI-generated listing photos](https://www.reddit.com/r/Etsy/comments/1syvbl5/im_wondering_how_are_people_reacting_for_ai/)."
         }
       ]
     },
     {
       "id": "start",
       "title": "Run the check",
-      "body": "Got a listing photo open in another tab? Save it, drop it in above, pick your marketplace, and read the findings. Not holding one right now? \"Try the sample photo\" under the tool runs the same checks on a real, freely licensed product photo, so you can see a worked inspection report before you commit your own file."
+      "body": "Got a listing photo open in another tab? Save it, drop it in above, pick your marketplace, and read the findings. Not holding one right now? \"Try the sample photo\" under the tool runs the same checks on a real, freely licensed product photo."
     }
   ],
   "faq": [

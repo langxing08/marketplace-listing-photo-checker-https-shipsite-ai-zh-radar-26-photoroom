@@ -56,9 +56,21 @@ a{color:var(--accent)}
 .pc-drop-inner strong{font-size:1.05rem;color:var(--text)}
 .pc-drop-inner span{font-size:.92rem}
 .pc-held{margin-top:.35rem;font-size:.88rem;color:var(--text-soft);background:var(--surface-alt);border-radius:999px;padding:3px 12px;max-width:100%;overflow-wrap:anywhere}
-.pc-actions{display:flex;flex-direction:column;gap:.4rem;margin-top:1.1rem}
+/* Held state: the photo is in, so the empty-state prompt stands down and the
+   drop zone collapses to its content (the replace-photo control stays) */
+.pc-drop-inner:has(.pc-held) svg,.pc-drop-inner:has(.pc-held) strong,.pc-drop-inner:has(.pc-held) > span:not(.pc-held){display:none}
+.ss-hero-tool .ss-drop:has(.pc-held){min-block-size:auto}
+.pc-actions{display:flex;flex-direction:column;gap:.4rem;margin-top:.6rem}
 .pc-ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 .pc-held .pc-remove{margin-left:.35rem}
+/* The inspection report is in: give the report column the wider half so its
+   findings stack fewer lines tall (finding 2: the whole run fits one screen).
+   Beats frame.css's two-column rule on specificity, so load order is free. */
+@container ss-tool (min-width: 46rem){
+  .ss-hero-tool .ss-tool > .ss-tool-body[data-split]:has(> .ss-tool-part:last-child .pc-sheet){
+    grid-template-columns: minmax(13rem, 30fr) minmax(0, 46fr);
+  }
+}
 .pc-error{margin:.9rem 0 0;padding:.8rem 1rem;border:1px solid var(--bad);border-radius:var(--radius);background:var(--bad-soft);color:var(--bad-ink);font-size:.95rem}
 .pc-retry{background:none;border:0;padding:2px 0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
 .pc-sample{margin:1rem 0 0;text-align:center}
@@ -73,28 +85,28 @@ a{color:var(--accent)}
 .pc-progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease-out}
 
 /* The inspection report: the page's one rich moment */
-.pc-sheet{display:grid;gap:.9rem;padding:1.15rem;border:1px solid var(--control-line);border-radius:var(--radius-large);background:var(--surface);animation:pc-in .3s ease-out both}
+.pc-sheet{display:grid;gap:.5rem;padding:.7rem .85rem;border:1px solid var(--control-line);border-radius:var(--radius-large);background:var(--surface);animation:pc-in .3s ease-out both}
 @keyframes pc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .pc-sheet-head{display:flex;gap:1rem;align-items:flex-start;justify-content:space-between}
 .pc-sheet-kicker{margin:0;font-weight:600;color:var(--text-soft);font-size:.92rem}
-.pc-sheet-verdict{margin:.2rem 0 0;font-family:var(--font-display);font-size:1.3rem;line-height:1.25;font-weight:600}
-.pc-thumb{width:84px;height:84px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--control-line);flex:none}
-.pc-sheet-note{margin:0;font-size:.92rem;color:var(--text-soft)}
-.pc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.4rem 1.25rem;margin:0;padding:.7rem 1rem;background:var(--surface-alt);border-radius:var(--radius)}
+.pc-sheet-verdict{margin:.1rem 0 0;font-family:var(--font-display);font-size:1.15rem;line-height:1.25;font-weight:600}
+.pc-thumb{width:56px;height:56px;object-fit:cover;border-radius:var(--radius);border:1px solid var(--control-line);flex:none}
+.pc-sheet-note{margin:0;font-size:.88rem;color:var(--text-soft)}
+.pc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.15rem .75rem;margin:0;padding:.4rem .6rem;background:var(--surface-alt);border-radius:var(--radius)}
 .pc-meta>div{display:flex;gap:.5rem;align-items:baseline;min-width:0}
-.pc-meta dt{font-size:.85rem;color:var(--text-soft);flex:none}
+.pc-meta dt{font-size:.8rem;color:var(--text-soft);flex:none}
 .pc-meta dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.pc-findings{list-style:none;display:grid;gap:.6rem;margin:0;padding:0}
-.pc-finding{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;background:var(--surface-alt);border-radius:var(--radius)}
+.pc-findings{list-style:none;display:grid;gap:.35rem;margin:0;padding:0}
+.pc-finding{display:flex;gap:.55rem;align-items:flex-start;padding:.45rem .6rem;background:var(--surface-alt);border-radius:var(--radius)}
 .pc-finding .verdict-chip{flex:none;margin-top:2px}
-.pc-finding-body{display:grid;gap:.3rem;min-width:0}
-.pc-finding-body strong{font-size:1rem}
-.pc-finding-body p{margin:0;font-size:.95rem;color:var(--text-soft)}
+.pc-finding-body{display:grid;gap:.15rem;min-width:0}
+.pc-finding-body strong{font-size:.95rem}
+.pc-finding-body p{margin:0;font-size:.82rem;line-height:1.35;color:var(--text-soft)}
 .pc-finding-uncertainty span,.pc-finding-action span{font-weight:700;color:var(--text)}
-.pc-recommend{display:grid;gap:.3rem;padding:.95rem 1.1rem;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--accent-line)}
-.pc-recommend strong{font-size:.95rem;color:var(--accent)}
-.pc-recommend p{margin:0;font-size:1rem}
-.pc-sample-credit{margin:0;font-size:.85rem;color:var(--text-soft)}
+.pc-recommend{display:grid;gap:.15rem;padding:.5rem .75rem;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--accent-line)}
+.pc-recommend strong{font-size:.9rem;color:var(--accent)}
+.pc-recommend p{margin:0;font-size:.85rem;line-height:1.4}
+.pc-sample-credit{margin:0;font-size:.8rem;color:var(--text-soft)}
 
 /* Figures and their credits (the sample photo, evidence pictures) */
 .pc-figure{margin:0;display:grid;gap:.55rem}

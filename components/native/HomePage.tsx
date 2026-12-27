@@ -99,18 +99,25 @@ export default function HomePage({ content, config }: PageProps) {
             );
           }
           if (section.id === "start") {
+            // The questions sit just before the closing so the page ends back at
+            // the tool; the closing's action links up to the checker.
             return (
-              <Closing
-                key={section.id}
-                id={section.id}
-                title={section.title}
-                line={section.body}
-                action={
-                  <a className="ss-primary" href={primaryCta.href}>
-                    {primaryCta.label}
-                  </a>
-                }
-              />
+              <>
+                <Section id="faq" title={t.faqSectionTitle}>
+                  <Faq items={(content.faq ?? []).map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+                </Section>
+                <Closing
+                  key={section.id}
+                  id={section.id}
+                  title={section.title}
+                  line={section.body}
+                  action={
+                    <a className="ss-primary" href="#tool">
+                      {primaryCta.label}
+                    </a>
+                  }
+                />
+              </>
             );
           }
           return (
@@ -119,9 +126,6 @@ export default function HomePage({ content, config }: PageProps) {
             </Section>
           );
         })}
-        <Section id="faq" title={t.faqSectionTitle}>
-          <Faq items={(content.faq ?? []).map((entry) => ({ question: entry.question, answer: entry.answer }))} />
-        </Section>
       </main>
       <SiteFooter config={config} t={t} />
     </>
