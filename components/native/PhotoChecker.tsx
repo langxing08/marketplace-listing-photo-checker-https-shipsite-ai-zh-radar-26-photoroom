@@ -11,6 +11,7 @@ import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import {
   MARKETPLACES,
+  RULES_LAST_CHECKED,
   allMarketplaceRows,
   checkPhoto,
   formatFromMime,
@@ -108,6 +109,35 @@ async function measure(file: File): Promise<Measured> {
   }
 }
 
+/** The plain-text report a visitor downloads: the facts, the findings and the full 13-marketplace table. */
+function buildReportText(held: Held & { report: PhotoReport }): string {
+  const r = held.report;
+  const lines: string[] = [
+    "Marketplace Listing Photo Checker — inspection report",
+    `Marketplace photo rules last checked ${RULES_LAST_CHECKED}.`,
+    "",
+    `Photo: ${held.file.name}`,
+    `Resolution: ${held.width ?? "?"} x ${held.height ?? "?"} px`,
+    `File size: ${((held.bytes ?? 0) / 1048576).toFixed(2)} MB`,
+    `Format: ${formatFromMime(held.mime ?? "")}`,
+    `Checked against: ${r.marketplace.name} (min ${r.marketplace.minPx} px, max ${r.marketplace.maxMB} MB)`,
+    "",
+    "Findings:",
+  ];
+  r.findings.forEach((finding, index) => {
+    lines.push(`${index + 1}. [${finding.kind.toUpperCase()}] ${finding.title}`);
+    lines.push(`   ${finding.detail}`);
+    lines.push(`   Note: ${finding.uncertainty}`);
+    if (finding.action) lines.push(`   Action: ${finding.action}`);
+  });
+  if (held.rows && held.rows.length > 0) {
+    lines.push("", "All marketplaces:");
+    for (const row of held.rows) lines.push(`${row.name}: ${row.status.toUpperCase()} — ${row.detail}`);
+  }
+  lines.push("", `Recommendation: ${r.recommendation}`, "");
+  return lines.join("\n");
+}
+
 export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sampleCredit: string }) {
   const [marketplace, setMarketplace] = useState<MarketplaceId>("etsy");
   const [phase, setPhase] = useState<"idle" | "working" | "done" | "error">("idle");
@@ -116,8 +146,10 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
   const [stage, setStage] = useState<{ label: string; value: number }>({ label: "", value: 0 });
   const [dragging, setDragging] = useState(false);
   const [sampleLoading, setSampleLoading] = useState(false);
+  const [reportUrl, setReportUrl] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const urlRef = useRef<string | null>(null);
+  const reportUrlRef = useRef<string | null>(null);
 
   const rules: MarketplaceRules = MARKETPLACES.find((m) => m.id === marketplace) ?? MARKETPLACES[1];
 
@@ -126,6 +158,24 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
     };
   }, []);
+
+  // The downloadable report blob: rebuilt whenever the held photo or its report
+  // changes, revoked whenever it goes away and on unmount.
+  useEffect(() => {
+    if (held?.report && phase !== "error") {
+      const blob = new Blob([buildReportText(held as Held & { report: PhotoReport })], {
+        type: "text/plain;charset=utf-8",
+      });
+      const url = URL.createObjectURL(blob);
+      if (reportUrlRef.current) URL.revokeObjectURL(reportUrlRef.current);
+      reportUrlRef.current = url;
+      setReportUrl(url);
+    } else {
+      if (reportUrlRef.current) URL.revokeObjectURL(reportUrlRef.current);
+      reportUrlRef.current = null;
+      setReportUrl(null);
+    }
+  }, [held, phase]);
 
   const tick = (label: string, value: number) =>
     new Promise<void>((resolve) => {
@@ -424,6 +474,9 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
               </div>
             ) : null}
           </div>
+          <p className="pc-checked">
+            {formatMessage(t.rulesLastChecked, { date: RULES_LAST_CHECKED })}
+          </p>
           <p className="pc-sample">
             <button
               type="button"
@@ -447,6 +500,18 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
             <img className="pc-thumb" src={held.url} alt="" width={84} height={84} />
           </header>
           <p className="pc-sheet-note">{t.sheetIntro}</p>
+          {reportUrl ? (
+            <p className="pc-download">
+              <a
+                className="pc-download-link"
+                href={reportUrl}
+                download="listing-photo-report.txt"
+                data-shipsite-export="txt"
+              >
+                {t.downloadReport}
+              </a>
+            </p>
+          ) : null}
           <dl className="pc-meta">
             <div>
               <dt>{t.metaFile}</dt>

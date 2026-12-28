@@ -102,6 +102,8 @@ const primary = {
   metaMarketplace: "Marketplace",
   sampleBadge: "Sample",
   sampleCredit: "Sample photo — {credit}",
+  rulesLastChecked: "Marketplace photo rules last checked {date}.",
+  downloadReport: "Download report (.txt)",
   removeButton: "Remove photo",
 } satisfies Record<string, string>;
 
