@@ -775,8 +775,14 @@
   ],
   "footerNote": "An independent site run by its owner. Findings are heuristic guidance with uncertainty notes, not proof that a photo is fake — the photo never leaves your browser.",
   "attribution": false,
+  "contactEmail": "hello@listpiccheck.com",
   "analyticsTags": {
     "ga4": "G-97916LQVXY",
-    "clarity": "zzml49ldff"
+    "clarity": "zzml49ldff",
+    "gtm": "GTM-PSSKG4TR",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "listpiccheck.com"
+    }
   }
 }
