@@ -22,8 +22,9 @@ export default function AboutPage({ content, config }: PageProps) {
             return (
               <Section key={section.id} id={section.id} title={section.title} band
                 aside={
-                  <figure className="pc-figure">
-                    <svg viewBox="0 0 340 190" role="img" aria-label={t.aboutDiagramCaption} className="pc-check-diagram">
+                  <div className="pc-figure">
+                    <figure className="pc-figure">
+                      <svg viewBox="0 0 340 190" role="img" aria-label={t.aboutDiagramCaption} className="pc-check-diagram">
                       {/* the listing photo being checked */}
                       <rect x="8" y="45" width="86" height="100" rx="8" fill="none" stroke="currentColor" strokeWidth="1.5" />
                       <circle cx="38" cy="78" r="9" fill="none" stroke="currentColor" strokeWidth="1.5" />
@@ -50,7 +51,25 @@ export default function AboutPage({ content, config }: PageProps) {
                     </svg>
                     <figcaption>{t.aboutDiagramCaption}</figcaption>
                   </figure>
-                }
+                  <div className="pc-check-passes">
+                    <h3>{t.aboutPassesTitle}</h3>
+                    <dl>
+                      <div>
+                        <dt>{t.aboutPassMetadataTitle}</dt>
+                        <dd>{t.aboutPassMetadataBody}</dd>
+                      </div>
+                      <div>
+                        <dt>{t.aboutPassPixelsTitle}</dt>
+                        <dd>{t.aboutPassPixelsBody}</dd>
+                      </div>
+                      <div>
+                        <dt>{t.aboutPassRulesTitle}</dt>
+                        <dd>{t.aboutPassRulesBody}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              }
               >
                 <p>{inline(section.body)}</p>
                 <p>

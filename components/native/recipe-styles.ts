@@ -148,6 +148,12 @@ a{color:var(--accent)}
 /* The about page's check diagram: the three lanes one check reads */
 .pc-check-diagram{width:100%;max-width:430px;height:auto;color:var(--text-soft)}
 .pc-check-diagram text{font-family:var(--font-body);font-weight:600}
+/* The pass summary beside it (fills the aside to the body's height) */
+.pc-check-passes{display:grid;gap:.5rem;margin:0;padding:.9rem 1rem;border-radius:var(--radius);background:var(--surface-alt)}
+.pc-check-passes h3{margin:0;font-size:.95rem}
+.pc-check-passes dl{display:grid;gap:.45rem;margin:0}
+.pc-check-passes dt{font-size:.88rem;font-weight:600}
+.pc-check-passes dd{margin:0;font-size:.85rem;line-height:1.45;color:var(--text-soft)}
 
 /* The contact form */
 .pc-contact-form{display:grid;gap:1rem}
