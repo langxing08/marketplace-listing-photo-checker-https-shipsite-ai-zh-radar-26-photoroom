@@ -193,6 +193,17 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-27",
       "canonical": "/how-it-works/"
+    },
+    {
+      "path": "/platforms/",
+      "contentKey": "platforms",
+      "role": "guide",
+      "title": "Marketplace Photo Requirements: Sizes, Formats & Limits",
+      "description": "Photo size, format and file-weight limits for 13 marketplaces in one table — the same spec rules our checker enforces, so you can test any photo against all of them.",
+      "index": true,
+      "navLabel": "Photo Requirements",
+      "lastModified": "2026-12-29",
+      "canonical": "/platforms/"
     }
   ],
   "nav": [
@@ -203,6 +214,10 @@
     {
       "label": "How It Works",
       "href": "/how-it-works/"
+    },
+    {
+      "label": "Photo Requirements",
+      "href": "/platforms/"
     }
   ],
   "navGroups": [],

@@ -61,6 +61,9 @@ export default function HowItWorksPage({ content, config }: PageProps) {
               <a className="ss-secondary" href="/about/">
                 About the checker
               </a>
+              <a className="ss-secondary" href="/platforms/">
+                Photo requirements for all 13 platforms
+              </a>
             </>
           }
         />

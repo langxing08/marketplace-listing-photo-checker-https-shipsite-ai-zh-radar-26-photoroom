@@ -1,0 +1,77 @@
+{
+  "title": "Marketplace Photo Requirements: Sizes, Formats & Limits",
+  "description": "Photo size, format and file-weight limits for 13 marketplaces in one table — the same spec rules our checker enforces, so you can test any photo against all of them.",
+  "h1": "Marketplace Photo Requirements for All 13 Platforms",
+  "heroText": "Every marketplace sets its own bar for listing photos — a minimum pixel size, a list of accepted formats, and a ceiling on file weight. This page collects those rules in one table. If you'd rather skip the reading, the free checker on our home page measures one upload against all thirteen platforms at once, entirely in your browser, with each figure sourced to the platform's own help page.",
+  "ctas": [
+    {
+      "label": "Check your photo against all 13",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How the checker works",
+      "href": "/how-it-works/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "spec-table",
+      "title": "Photo rules for every marketplace, one table",
+      "body": "The table below is the rule set the checker's spec pass enforces — the same thirteen platforms your photo is measured against when you run a check on the home page. Platforms revise their limits from time to time, so we don't summarize rules from memory: every figure the checker shows carries a link to that platform's official help page and the date we verified it. The four rows we've verified and printed here are spelled out in the sections that follow; the checker holds the sourced figures for the remaining nine, so a stale table never quietly misleads you.\n\n| Marketplace | Minimum pixels (shorter side) | Accepted formats | Max file weight |\n| --- | --- | --- | --- |\n| Facebook Marketplace | 500 px | JPEG, PNG | 4 MB |\n| eBay | 500 px | JPEG, PNG | 7 MB |\n| Etsy | 2000 px | JPEG, PNG, GIF | 1 MB |\n| Amazon | 1000 px | JPEG, PNG, TIFF | 10 MB |\n| Walmart | enforced in the checker | enforced in the checker | enforced in the checker |\n| Poshmark | enforced in the checker | enforced in the checker | enforced in the checker |\n| Craigslist | enforced in the checker | enforced in the checker | enforced in the checker |\n| Mercari | enforced in the checker | enforced in the checker | enforced in the checker |\n| Depop | enforced in the checker | enforced in the checker | enforced in the checker |\n| Vinted | enforced in the checker | enforced in the checker | enforced in the checker |\n| OfferUp | enforced in the checker | enforced in the checker | enforced in the checker |\n| Bonanza | enforced in the checker | enforced in the checker | enforced in the checker |\n| Reverb | enforced in the checker | enforced in the checker | enforced in the checker |\n\nRun a photo through the checker and each of the thirteen platforms' exact figures appears in its verdict, with the official help-page link and the verification date beside it. One upload covers all thirteen."
+    },
+    {
+      "id": "facebook-marketplace",
+      "title": "Facebook Marketplace photo requirements",
+      "body": "Facebook Marketplace asks for the least of the four platforms in the table: a photo at least 500 pixels on its shorter side, saved as JPEG or PNG, weighing no more than 4 MB. \"Shorter side\" matters because the rule applies to the smaller of the two edges — a 4000×400 px panorama fails even though it is 4000 pixels wide. A passing photo, then, is simply a JPEG or PNG under 4 MB whose shortest edge is at least 500 pixels. Any modern phone photo at full size clears all three conditions comfortably, and so do most screenshots. If a photo fails here, it is almost always the file-weight ceiling, which a re-export at slightly higher compression fixes without visible loss."
+    },
+    {
+      "id": "ebay-etsy-amazon",
+      "title": "eBay, Etsy and Amazon photo specs",
+      "body": "These three diverge in instructive ways, and the differences tell you what each platform cares about.",
+      "items": [
+        {
+          "title": "eBay — same floor as Facebook, nearly twice the file weight",
+          "body": "eBay's pixel floor matches Facebook Marketplace exactly, while its file allowance is nearly double. A photo that passes Facebook's rules passes eBay's on size — the reverse is not guaranteed, since a mid-sized file can clear eBay's ceiling and still overshoot Facebook's tighter one."
+        },
+        {
+          "title": "Etsy — the sharpest demand, the tightest weight",
+          "body": "Etsy wants four times eBay's pixel floor on the shorter side but caps the file at the strictest weight in the table — 1 MB. It is also the only one of the three that accepts GIF. Practically: save at high resolution but moderate compression, because the same file that sails under eBay's ceiling can overshoot Etsy's."
+        },
+        {
+          "title": "Amazon — mid-floor, heaviest allowance, extra format",
+          "body": "Amazon sets its floor between eBay's and Etsy's, allows the heaviest files of the three, and adds TIFF to the accepted formats — the only platform of the four that takes it. If a listing photo comes to you as a TIFF and you're wondering whether to convert it, for Amazon the answer is no; for the others, convert to JPEG or PNG first."
+        }
+      ]
+    },
+    {
+      "id": "walmart-smaller",
+      "title": "Walmart, Poshmark and the smaller platforms",
+      "body": "The nine remaining rows in the table — Walmart, Poshmark, Craigslist, Mercari, Depop, Vinted, OfferUp, Bonanza and Reverb — each publish their own pixel, format and weight rules, and they vary. We deliberately don't paraphrase those figures in prose here, for the same reason we date every figure the checker prints: a paraphrased rule copied from memory is how rumor spreads, and platform help pages change without announcement. Instead, the checker's spec pass carries each platform's sourced figure and shows it in the verdict alongside the link we checked it against and the date we checked it. If you sell or buy on one of the smaller platforms, that verdict is the honest way to see whether its bar sits stricter or looser than the big three — measured, not guessed."
+    },
+    {
+      "id": "not-guaranteed",
+      "title": "What passing the rules does not guarantee",
+      "body": "The spec pass answers one narrow question: does this file meet the platform's published bar for dimensions, format and weight? It does not answer the more important one: is this photo an honest picture of the item you'd receive? A perfectly sized, correctly formatted, comfortably under-the-limit photo can still be AI-generated or stolen from another seller — the spec pass says nothing about either. That is why the checker never reports a spec result on its own: the same upload also runs a metadata pass and four pixel heuristics, and every result carries a note on what the evidence can and cannot honestly prove. Meeting the rules is the floor, not the finish line. The signals the other passes read are described on the how-it-works page (/how-it-works/)."
+    },
+    {
+      "id": "check-now",
+      "title": "Check your photo against all 13 now",
+      "body": "The checker on the home page (/) turns this page's table into a single action: upload one photo and it measures that file against all thirteen platforms' rules at once, each verdict with its sourced figure, help-page link and verification date — plus the metadata and pixel passes, so you see both spec compliance and trustworthiness evidence in one result. There is nothing to sign up for and no charge; the photo never leaves your device.\n\nA worked example, using the checker's real example photo — editable right in the tool, so you can start from it instead of hunting down a listing photo of your own. Input: the first photo from a Facebook Marketplace listing, a brand-new walnut sideboard at a dead-straight angle on a white background. Spec output: the photo clears Facebook Marketplace's three conditions — dimensions, format, weight — so the spec verdict is a pass, and it would clear eBay's too. But the metadata pass finds no camera make or model and no capture date, and the pixel pass flags roughly a third of the frame as one uniform white, above the checker's threshold, with wood texture smoother than a camera normally records. The uncertainty note in effect reads: these traces are consistent with an AI-generated image, but a heavily edited real photo can look similar — ask the seller before you decide. Spec-compliant, and still suspect: that is exactly the gap this page's rules can't close and the checker can."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why doesn't the table print figures for all thirteen platforms?",
+      "answer": "Because we only publish figures we can verify against the platform's own help page, and we'd rather point you to a dated, linked source than a paraphrase that may have gone stale. The checker's spec pass holds those verified figures for the other nine and shows them — with source links and dates — in every verdict."
+    },
+    {
+      "question": "If a photo is too small, can I just upscale it to pass?",
+      "answer": "The spec pass measures dimensions, so a resized file can clear the pixel floor — but upscaling adds no real detail, and a photo stretched to meet a rule is exactly the kind of thing the pixel heuristics tend to notice. Pass the spec check honestly or treat the result with suspicion."
+    },
+    {
+      "question": "Does checking a photo upload it anywhere?",
+      "answer": "No. The check runs entirely in your browser and the photo never leaves your device — there is no account and no fee."
+    }
+  ]
+}
