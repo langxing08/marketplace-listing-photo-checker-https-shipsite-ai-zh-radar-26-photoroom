@@ -64,3 +64,15 @@ figcaption a,
   border-block-end: 0;
 }
 
+/* The closing's buttons read as one group with one width when they stack
+   (post-launch fix, 2026-12-27: at 390px the three links measured
+   349/243/190px in a 358px column). 480px is the kit's own narrow width,
+   where the group stacks; each link then fills the group as one row.
+   Wider than that the row keeps its natural mixed widths. The kit's own
+   geometry stays untouched. */
+@media (max-width: 480px) {
+  .ss-closing-action > * {
+    flex: 1 1 100%;
+  }
+}
+
