@@ -46,11 +46,11 @@
         },
         {
           "title": "Screenshots lose the metadata",
-          "body": "A PNG or WebP screenshot has no EXIF block, and the report says so rather than pretending to look. The pixel checks still run, but they carry more of the weight alone."
+          "body": "A PNG or WebP screenshot has no EXIF block — the camera's EXIF data never reaches it — and the report says so rather than pretending to look. The pixel checks still run, but they carry more of the weight alone."
         },
         {
           "title": "A clean result is not proof it's real",
-          "body": "A photo with no detectable AI traces may still be AI-made. The [about page](/about/) explains how a result is made and what shapes it."
+          "body": "A photo with no detectable AI traces may still be an AI generated photo made to avoid every known trace. The [about page](/about/) explains how a result is made and what a result can honestly claim about image authenticity."
         }
       ]
     },
@@ -69,20 +69,20 @@
         },
         {
           "title": "Report and use buyer protection",
-          "body": "If a photo turns out to be fake or AI-generated, report the fake listing to the platform and lean on its buyer protection."
+          "body": "If a photo turns out to be fake or AI-generated, use the platform's report fake listing route — in the US, the FTC's [ReportFraud site](https://reportfraud.ftc.gov/) collects scam reports separately — and lean on its buyer protection."
         }
       ]
     },
     {
       "id": "start",
       "title": "Run the check",
-      "body": "Got a listing photo open in another tab? Save it, drop it in above and read the findings — or press \"Try the sample photo\" under the tool to see the checks run."
+      "body": "Got a listing photo open in another tab? Save it, drop it in above and read the findings — or press \"Try the sample photo\" under the tool to see the checks run. A marketplace listing photo checker is a pre-payment tool by design: its evidence is worth reading before you commit to the listing's price, not after."
     }
   ],
   "faq": [
     {
       "question": "Will the checker give me a percentage score?",
-      "answer": "No. The result lists individual findings, each with a note on how certain it is. A single score would hide that uncertainty, and no method today can measure how likely a photo is AI-generated with a trustworthy percentage."
+      "answer": "No. The result lists individual findings, each with a note on how certain it is. A single score would hide that uncertainty, and no AI detection method today can measure how likely a photo is AI-generated with a trustworthy percentage."
     },
     {
       "question": "Can I check a screenshot of a listing instead of the original photo?",
@@ -128,7 +128,7 @@
             "name": "Will the checker give me a percentage score?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The result lists individual findings, each with a note on how certain it is. A single score would hide that uncertainty, and no method today can measure how likely a photo is AI-generated with a trustworthy percentage."
+              "text": "No. The result lists individual findings, each with a note on how certain it is. A single score would hide that uncertainty, and no AI detection method today can measure how likely a photo is AI-generated with a trustworthy percentage."
             }
           },
           {

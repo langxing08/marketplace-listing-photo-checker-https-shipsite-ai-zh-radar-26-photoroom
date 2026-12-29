@@ -14,7 +14,7 @@
     {
       "id": "the-short-answer",
       "title": "The short answer",
-      "body": "AI photo detection works by reading evidence, not by issuing a verdict. A checker looks at two kinds of evidence in a listing photo: its metadata — the EXIF tags a camera or editing app writes into the file — and pixel-level traces that generation tools tend to leave behind, such as perfectly uniform backgrounds and unnaturally smooth textures. Each finding is reported as a signal with an explanation, and every result carries a note about what that signal can and cannot honestly prove. That is how this checker works, and it is why you will never see a single score here: no one number can carry the uncertainty an honest check owes you. The check runs entirely in your browser — the photo never leaves your device — and the three passes that produce the findings are described below."
+      "body": "AI photo detection works by reading evidence, not by issuing a verdict. A checker looks at two kinds of evidence in a listing photo: its metadata — the EXIF tags a camera or editing app writes into the file — and pixel-level traces that generation tools tend to leave behind, such as perfectly uniform backgrounds and unnaturally smooth textures. Each finding is reported as a signal with an explanation, and every result carries a note about what that signal can and cannot honestly prove. That is how this checker works, and it is why you will never see a single score here: no one number can carry the uncertainty an honest check owes you. How AI photo detection works in practice, then, is mostly a matter of ordering: metadata is read first because a tag is either present or absent, and pixel traces second because every one of them is probabilistic — hard evidence stays ahead of soft evidence in the report. The check runs entirely in your browser — the photo never leaves your device — and the three passes that produce the findings are described below."
     },
     {
       "id": "signals",
@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "Pass 1 — the EXIF metadata parse",
-          "body": "The metadata pass parses the EXIF block a JPEG carries: camera make and model, the software that saved the file, the original capture date. A software tag naming a generation tool — Midjourney, DALL·E, Firefly and the others on the checker's list — is the clearest signal the check can give. A tag naming an editor such as Photoshop or Canva means the photo was retouched, which is common and not a problem by itself."
+          "body": "The metadata pass parses the EXIF block a JPEG carries: camera make and model, the software that saved the file, the original capture date. A software tag naming a generation tool — Midjourney, DALL·E, Firefly and the others on the checker's list — is the clearest signal the check can give. A tag naming an editor such as Photoshop or Canva means the photo was retouched, which is common and not a problem by itself. The industry's answer to unverifiable files is content provenance: the [C2PA standard](https://c2pa.org/) lets cameras and editing tools sign where an image came from, so a signed file gives a checker evidence no pixel heuristic can."
         },
         {
           "title": "Pass 2 — four pixel heuristics",
@@ -101,7 +101,7 @@
         },
         {
           "title": "Run a reverse image search with Google Lens",
-          "body": "Give the same photo to Google Lens. If the identical image turns up on other sites, other sellers, or stock libraries, the listing photo is recycled — which is its own answer, whatever generated it."
+          "body": "Give the same photo to [Google Lens](https://lens.google.com/). If the identical image turns up on other sites, other sellers, or stock libraries, the listing photo is recycled — which is its own answer, whatever generated it."
         }
       ]
     },
