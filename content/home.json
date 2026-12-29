@@ -30,7 +30,7 @@
           "body": "Four heuristics run over a downscaled copy of the image: uniform white, too-smooth pixels, blown-out lighting and a file too small for a real camera photo. Every flag lists what can set it off innocently."
         },
         {
-          "title": "It compares the marketplace photo specs",
+          "title": "It compares the [marketplace photo specs](/platforms/)",
           "body": "The file is measured against the pixel and file-size rules of all thirteen supported marketplaces at once, and the report shows every platform's verdict in one table: pass, caution, fix, or guidance where a platform publishes no official spec. A transparent PNG gets a caution, because Etsy renders transparency black. The marketplace you picked is explained in detail below the table."
         }
       ]
