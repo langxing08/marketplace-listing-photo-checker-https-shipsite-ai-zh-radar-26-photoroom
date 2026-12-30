@@ -33,7 +33,7 @@ function bodyBlocks(body: string): ReactNode[] {
             <tr>
               {head.map((cell, cellIndex) => (
                 <th key={cellIndex} scope="col">
-                  {cell}
+                  {inline(cell)}
                 </th>
               ))}
             </tr>
@@ -42,7 +42,7 @@ function bodyBlocks(body: string): ReactNode[] {
             {rest.map((row, rowIndex) => (
               <tr key={rowIndex}>
                 {row.map((cell, cellIndex) => (
-                  <td key={cellIndex}>{cell}</td>
+                  <td key={cellIndex}>{inline(cell)}</td>
                 ))}
               </tr>
             ))}
@@ -84,7 +84,7 @@ export default function PlatformsPage({ content, config }: PageProps) {
           ),
         )}
         {content.faq?.length ? (
-          <Section id="platforms-faq" title="Frequently asked questions">
+          <Section id="platforms-faq" title="Questions about the photo rules">
             <Faq items={content.faq} />
           </Section>
         ) : null}
