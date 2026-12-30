@@ -54,7 +54,7 @@
         },
         {
           "title": "Pass 3 — marketplace photo spec comparison",
-          "body": "The third pass measures the photo against the published photo specs of the marketplace you pick: eBay takes 500 px on the shorter side and 7 MB as JPEG or PNG, Etsy wants 2000 px and 1 MB as JPEG, PNG or GIF, Facebook Marketplace 500 px and 4 MB, Amazon 1000 px and 10 MB as JPEG, PNG or TIFF. This pass does not detect AI — it tells you whether the photo meets the bar the platform itself sets for a serious listing."
+          "body": "The third pass measures the photo against the published photo specs of the marketplace you pick: eBay takes 500 px on the shorter side and 7 MB as JPEG or PNG, Etsy wants 2000 px and 1 MB as JPEG, PNG or GIF, Facebook Marketplace 500 px and 4 MB, Amazon 1000 px and 10 MB as JPEG, PNG or TIFF. This pass does not detect AI — it tells you whether the photo meets the bar the platform itself sets for a serious listing. The exact [marketplace photo requirements](/platforms/) of all thirteen platforms are listed side by side on the platforms guide."
         },
         {
           "title": "Worked example: input to checked output",

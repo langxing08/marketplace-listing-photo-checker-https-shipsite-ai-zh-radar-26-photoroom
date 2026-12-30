@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "Pick the marketplace you're buying on, drop in the photo, and the checker runs three passes on it entirely in your browser. Here is what each pass decides — the full method, threshold by threshold and marketplace by marketplace, is on the [about page](/about/).",
+      "body": "Pick the marketplace you're buying on, drop in the photo, and the checker runs three passes on it entirely in your browser. Here is what each pass decides — the full method, threshold by threshold and marketplace by marketplace, is on the [about page](/about/). And because every platform sets its own bar, it is worth skimming the [marketplace photo requirements](/platforms/) of the one you're buying on before you commit.",
       "steps": [
         {
           "title": "It reads the photo metadata",
