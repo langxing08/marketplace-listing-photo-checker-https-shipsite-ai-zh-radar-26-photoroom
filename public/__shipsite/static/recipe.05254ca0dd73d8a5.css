@@ -53,6 +53,14 @@ a{color:var(--accent)}
 .pc-select:hover{border-color:var(--accent)}
 .pc-select:active{background-color:var(--accent-soft)}
 .pc-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* The whole drop area is one real clickable control (a label around the file
+   input), so it must not also look like a second card inside the tool card:
+   no idle outline — the surface is defined by its fill instead. */
+.pc-drop{position:relative;border:0;border-radius:var(--radius);background:transparent;padding:var(--space-m) var(--space-l)}
+.pc-drop:hover,.pc-drop:focus-within,.pc-drop[data-over]{background:var(--accent-soft)}
+.pc-drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.pc-choose{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;padding:0 var(--space-m);border:1px solid var(--control-line);border-radius:var(--radius);font-weight:600;color:var(--accent)}
+.pc-drop:hover .pc-choose,.pc-drop:focus-within .pc-choose,.pc-drop[data-over] .pc-choose{border-color:var(--accent)}
 .pc-drop-inner{display:grid;gap:.3rem;justify-items:center;color:var(--text-soft);padding:.5rem}
 .pc-drop-inner svg{width:34px;height:34px;color:var(--accent)}
 .pc-drop-inner strong{font-size:1.05rem;color:var(--text)}
@@ -60,7 +68,7 @@ a{color:var(--accent)}
 .pc-held{margin-top:.35rem;font-size:.88rem;color:var(--text-soft);background:var(--surface-alt);border-radius:999px;padding:3px 12px;max-width:100%;overflow-wrap:anywhere}
 /* Held state: the photo is in, so the empty-state prompt stands down and the
    drop zone collapses to its content (the replace-photo control stays) */
-.pc-drop-inner:has(.pc-held) svg,.pc-drop-inner:has(.pc-held) strong,.pc-drop-inner:has(.pc-held) > span:not(.pc-held){display:none}
+.pc-drop-inner:has(.pc-held) svg,.pc-drop-inner:has(.pc-held) strong,.pc-drop-inner:has(.pc-held) > span:not(.pc-held):not(.pc-choose){display:none}
 .ss-hero-tool .ss-drop:has(.pc-held){min-block-size:auto}
 .pc-actions{display:flex;flex-direction:column;gap:.4rem;margin-top:.6rem}
 .pc-ctas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}

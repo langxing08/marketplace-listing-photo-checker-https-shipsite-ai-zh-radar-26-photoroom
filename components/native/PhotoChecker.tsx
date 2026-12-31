@@ -311,12 +311,12 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
     }
   };
 
-  const onDragOver = (event: DragEvent<HTMLDivElement>) => {
+  const onDragOver = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     setDragging(true);
   };
   const onDragLeave = () => setDragging(false);
-  const onDrop = (event: DragEvent<HTMLDivElement>) => {
+  const onDrop = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     setDragging(false);
     onPick(event.dataTransfer.files?.[0] ?? null);
