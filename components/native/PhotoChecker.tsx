@@ -311,12 +311,12 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
     }
   };
 
-  const onDragOver = (event: DragEvent<HTMLDivElement>) => {
+  const onDragOver = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     setDragging(true);
   };
   const onDragLeave = () => setDragging(false);
-  const onDrop = (event: DragEvent<HTMLDivElement>) => {
+  const onDrop = (event: DragEvent<HTMLElement>) => {
     event.preventDefault();
     setDragging(false);
     onPick(event.dataTransfer.files?.[0] ?? null);
@@ -395,13 +395,22 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
               mb: String(rules.maxMB),
             })}
           </p>
-          <div
-            className="ss-drop"
+          <label
+            className="ss-drop pc-drop"
             data-over={dragging ? "" : undefined}
             onDragOver={onDragOver}
             onDragLeave={onDragLeave}
             onDrop={onDrop}
           >
+              <input
+                ref={fileRef}
+                className="pc-file-input"
+                type="file"
+                accept="image/*"
+                data-tool-input="photo"
+                onChange={(event) => onPick(event.target.files?.[0])}
+                aria-label={t.choosePhoto}
+              />
               <div className="pc-drop-inner">
                 <svg
                   viewBox="0 0 24 24"
@@ -420,25 +429,21 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
                 {held ? (
                   <span className="pc-held">
                     {held.file.name}
-                    <button type="button" className="pc-retry pc-remove" onClick={removePhoto}>
+                    <button
+                      type="button"
+                      className="pc-retry pc-remove"
+                      onClick={(event) => {
+                        event.preventDefault();
+                        removePhoto();
+                      }}
+                    >
                       {t.removePhoto}
                     </button>
                   </span>
                 ) : null}
+                <span className="pc-choose">{t.choosePhoto}</span>
               </div>
-              <label className="ss-file ss-secondary">
-                {t.choosePhoto}
-                <input
-                  ref={fileRef}
-                  className="pc-file-input"
-                  type="file"
-                  accept="image/*"
-                  data-tool-input="photo"
-                  onChange={(event) => onPick(event.target.files?.[0])}
-                  aria-label={t.choosePhoto}
-                />
-              </label>
-          </div>
+          </label>
           {phase === "error" && error ? (
             <p className="pc-error" role="alert" data-tool-output>
               {error.message}{" "}
