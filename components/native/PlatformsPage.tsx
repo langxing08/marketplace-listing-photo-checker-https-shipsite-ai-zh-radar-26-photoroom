@@ -16,6 +16,15 @@ type PageProps = { content: PageContent; config: SiteConfig };
 function bodyBlocks(body: string): ReactNode[] {
   return body.split("\n\n").map((block, index) => {
     const lines = block.split("\n").map((line) => line.trim());
+    if (lines.every((line) => line.startsWith("- "))) {
+      return (
+        <ul key={index}>
+          {lines.map((line, lineIndex) => (
+            <li key={lineIndex}>{inline(line.slice(2))}</li>
+          ))}
+        </ul>
+      );
+    }
     if (lines[0]?.startsWith("|")) {
       const rows = lines
         .filter((line) => !/^\|[\s:|-]+\|$/.test(line))
@@ -72,7 +81,7 @@ export default function PlatformsPage({ content, config }: PageProps) {
                 {section.items.map((item) => (
                   <div key={item.title}>
                     <h3>{inline(item.title)}</h3>
-                    <p>{inline(item.body)}</p>
+                    {bodyBlocks(item.body)}
                   </div>
                 ))}
               </Cards>

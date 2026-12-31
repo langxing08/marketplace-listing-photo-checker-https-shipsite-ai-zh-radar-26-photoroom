@@ -444,6 +444,17 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
                 <span className="pc-choose">{t.choosePhoto}</span>
               </div>
           </label>
+          <p className="pc-sample">
+            <button
+              type="button"
+              className="pc-sample-link"
+              data-shipsite-sample
+              onClick={() => void loadSample()}
+              disabled={sampleLoading || phase === "working"}
+            >
+              {sampleLoading ? t.sampleLoading : t.sampleLink}
+            </button>
+          </p>
           {phase === "error" && error ? (
             <p className="pc-error" role="alert" data-tool-output>
               {error.message}{" "}
@@ -481,17 +492,6 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
           </div>
           <p className="pc-checked">
             {formatMessage(t.rulesLastChecked, { date: RULES_LAST_CHECKED })}
-          </p>
-          <p className="pc-sample">
-            <button
-              type="button"
-              className="pc-sample-link"
-              data-shipsite-sample
-              onClick={() => void loadSample()}
-              disabled={sampleLoading || phase === "working"}
-            >
-              {sampleLoading ? t.sampleLoading : t.sampleLink}
-            </button>
           </p>
         </>
       }
