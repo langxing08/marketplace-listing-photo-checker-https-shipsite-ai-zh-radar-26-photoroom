@@ -90,7 +90,7 @@
     },
     {
       "question": "Which marketplaces does the checker know?",
-      "answer": "Thirteen: eBay, Etsy, Facebook Marketplace, Amazon, Walmart Marketplace, TikTok Shop, Shopify, Google Shopping, Poshmark, Mercari, Depop, Allegro and Bonanza. The picker defaults to Etsy. For platforms that publish no official photo spec — TikTok Shop, Google Shopping, Poshmark, Mercari, Depop and Bonanza — the checker shows guidance at practical levels instead of a hard pass or fail. The same photo can pass one marketplace's specs and fail another's, because the caps differ — Etsy's 1 MB is by far the tightest."
+      "answer": "Thirteen: eBay, Etsy, Facebook Marketplace, Amazon, Walmart Marketplace, TikTok Shop, Shopify, Google Shopping, Poshmark, Mercari, Depop, Allegro and Bonanza. The picker defaults to Etsy. For platforms that publish no official photo spec — TikTok Shop, Google Shopping, Poshmark, Mercari, Depop and Bonanza — the checker shows guidance at practical levels instead of a hard pass or fail. The same photo can pass one marketplace's specs and fail another's, because the caps differ — Etsy's 1 MB is by far the tightest. Every limit sits in the [marketplace photo requirements by platform](/platforms/)."
     },
     {
       "question": "Does passing the checks guarantee the marketplace approves my photo?",
