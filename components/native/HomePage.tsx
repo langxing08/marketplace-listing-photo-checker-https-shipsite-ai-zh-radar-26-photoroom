@@ -3,6 +3,7 @@
 // what to do next, questions — and the page ends back at the tool.
 import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import PhotoChecker from "@/components/native/PhotoChecker";
+import { RULES_LAST_CHECKED } from "@/lib/photo-check";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { SAMPLE_PHOTO } from "@/lib/sample-photo";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -48,6 +49,19 @@ export default function HomePage({ content, config }: PageProps) {
                 title={section.title}
               >
                 <p>{inline(section.body)}</p>
+                <figure className="pc-figure pc-moment">
+                  <img
+                    src="/images/how-it-works-moment.png"
+                    alt="Diagram of the check's three passes: the photo's metadata, its pixel traces and the photo rules of thirteen marketplaces, ending in one report with clear, caution, fix and guidance verdicts"
+                    width={1200}
+                    height={675}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    The check's three passes, drawn from the method this page describes. Every pass runs in your
+                    browser, and each finding in the report carries an uncertainty note.
+                  </figcaption>
+                </figure>
                 <figure className="pc-figure">
                   <img
                     src={SAMPLE_PHOTO.src}
@@ -64,7 +78,105 @@ export default function HomePage({ content, config }: PageProps) {
                     , {SAMPLE_PHOTO.licence}.
                   </figcaption>
                 </figure>
-                <Points ordered items={(section.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
+                <ol className="pc-steps">
+                  {(section.steps ?? []).map((step, index) => (
+                    <li key={step.title} className="pc-step">
+                      <h3>{inline(step.title)}</h3>
+                      <p>{inline(step.body)}</p>
+                      {index === 0 ? (
+                        <figure className="pc-step-fig">
+                          <pre className="pc-code">
+{`EXIF:Make              Apple
+EXIF:Model             iPhone 14 Pro
+EXIF:DateTimeOriginal  2026:11:08 14:32:07
+EXIF:Software          <none found — no generation or editor tag>`}
+                          </pre>
+                          <figcaption>
+                            An example of the tags this pass parses. A file without an EXIF block is reported as
+                            absent, not judged.
+                          </figcaption>
+                        </figure>
+                      ) : index === 1 ? (
+                        <figure className="pc-step-fig">
+                          <table className="pc-mkt-table">
+                            <thead>
+                              <tr>
+                                <th scope="col">Signal</th>
+                                <th scope="col">What can set it off innocently</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <th scope="row">One perfectly uniform white</th>
+                                <td>White paper or acrylic sweeps; strong JPEG compression flattens sensor noise.</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Textures unusually smooth</th>
+                                <td>Denoise tools, beauty filters and heavy compression smooth real photos the same way.</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Highlights blown across the frame</th>
+                                <td>Bright studio lighting does this on purpose for some categories.</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">A very small file, under 30 KB</th>
+                                <td>Simple graphics compress to almost nothing legitimately.</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <figcaption>
+                            The four pixel heuristics and, beside each, the checker's own wording on what can set it
+                            off innocently.
+                          </figcaption>
+                        </figure>
+                      ) : (
+                        <figure className="pc-step-fig">
+                          <table className="pc-mkt-table">
+                            <thead>
+                              <tr>
+                                <th scope="col">Marketplace</th>
+                                <th scope="col">Min pixels</th>
+                                <th scope="col">Max file size</th>
+                                <th scope="col">Formats</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <th scope="row">eBay</th>
+                                <td>500 px</td>
+                                <td>7 MB</td>
+                                <td>JPEG, PNG</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Etsy</th>
+                                <td>2000 px</td>
+                                <td>1 MB</td>
+                                <td>JPEG, PNG, GIF</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Amazon</th>
+                                <td>1000 px</td>
+                                <td>10 MB</td>
+                                <td>JPEG, PNG, TIFF</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Shopify</th>
+                                <td>2048 px (guidance)</td>
+                                <td>20 MB</td>
+                                <td>JPEG, PNG, WebP, GIF</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <figcaption>
+                            Four of the thirteen marketplace rulebooks this pass compares, with their published
+                            figures (checked {RULES_LAST_CHECKED}). The result shows all thirteen verdicts in one
+                            table.
+                          </figcaption>
+                        </figure>
+                      )}
+                    </li>
+                  ))}
+                </ol>
                 <p>
                   The full method, signal by signal:{" "}
                   <a href="/how-it-works/">how AI photo detection works for marketplace listing photos</a>.

@@ -76,3 +76,20 @@ figcaption a,
   }
 }
 
+/* Reading text keeps one measure on every page (post-launch fix, 2026-12-27:
+   nine blocks ran past 90 counted characters per line at 1440px, the widest
+   about 105). The kit's --ss-measure (80ch) remains the layout column; prose
+   caps a step tighter so a line stays inside the 45–90-character range. */
+.ss-section .ss-flow :where(p, ul, ol, dl, blockquote, figcaption) {
+  max-inline-size: min(100%, 68ch);
+}
+
+/* One spacing token between the first screen and the next section, as between
+   any pair of sections (post-launch fix, 2026-12-27: 414px above "How the
+   check works" at 1440px — the hero's padding-block-end plus the section's
+   own padding-block-start, double the --ss-section every other pair runs
+   on). The band sections keep their own full-bleed ground. */
+main > .ss-hero + .ss-section:not(.ss-band) {
+  padding-block-start: 0;
+}
+

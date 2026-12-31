@@ -171,3 +171,16 @@ a{color:var(--accent)}
 /* Legal pages: the restated date and the helper line at the end */
 .pc-policy-date{margin:0;display:inline-flex;gap:.45rem;align-items:baseline;padding:6px 14px;border-radius:999px;background:var(--surface-alt);font-size:.9rem;color:var(--text-soft);font-variant-numeric:tabular-nums}
 .pc-policy-helper{display:flex;flex-wrap:wrap;gap:.25rem .5rem;align-items:baseline;margin:1.2rem 0 0;font-size:.95rem;color:var(--text-soft)}
+
+/* How-it-works: the three steps each carry a code-drawn visual (a metadata
+   readout, the pixel heuristics' innocent causes, real marketplace figures),
+   and the section leads with the moment diagram (post-launch fixes, 2026-12-27). */
+.pc-moment img{width:100%;height:auto;border-radius:var(--radius-large);border:1px solid var(--control-line)}
+.pc-moment figcaption,.pc-step-fig figcaption{font-size:.85rem;color:var(--text-soft)}
+.pc-steps{list-style:none;counter-reset:pc-step;display:grid;gap:1.4rem;margin:1.4rem 0 0;padding:0}
+.pc-step{counter-increment:pc-step;display:grid;gap:.7rem;padding:1.1rem;border-radius:var(--radius-large);background:var(--surface);border:1px solid var(--control-line)}
+.pc-step h3{margin:0;font-size:1.1rem}
+.pc-step h3::before{content:counter(pc-step) ". "}
+.pc-step-fig{margin:0;display:grid;gap:.55rem}
+.pc-step .pc-mkt-table{margin:0}
+.pc-code{margin:0;padding:.8rem 1rem;border-radius:var(--radius);background:var(--surface-alt);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.55;overflow-x:auto}
