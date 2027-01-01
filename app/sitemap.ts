@@ -28,6 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: absoluteSiteUrl("/ai-baby-generator-from-parents-photos/"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
   const alreadyListed = new Set(primary.map((entry) => entry.url));
   return [...primary, ...guides.filter((entry) => !alreadyListed.has(entry.url)), ...locales];
