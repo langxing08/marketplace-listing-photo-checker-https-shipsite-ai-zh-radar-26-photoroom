@@ -204,6 +204,16 @@
       "navLabel": "Photo Requirements",
       "lastModified": "2026-12-29",
       "canonical": "/platforms/"
+    },
+    {
+      "path": "/etsy-listing-photos-ai/",
+      "contentKey": "etsy-listing-photos-ai",
+      "role": "guide",
+      "title": "Etsy Sellers: How to Tell if Listing Photos Are AI Generated",
+      "description": "Etsy sellers: how to tell if listing photos are AI generated — the cues buyers spot on sight, a free browser check that reads metadata and pixel traces, and what honest AI disclosure looks like.",
+      "index": true,
+      "lastModified": "2026-12-29",
+      "canonical": "/etsy-listing-photos-ai/"
     }
   ],
   "nav": [
@@ -757,13 +767,17 @@
       "title": "Site",
       "links": [
         {
-          "label": "How It Works",
-          "href": "/how-it-works/"
-        },
-        {
-          "label": "About",
-          "href": "/about/"
-        },
+    "label": "How It Works",
+    "href": "/how-it-works/"
+   },
+   {
+    "label": "Etsy AI Photo Guide",
+    "href": "/etsy-listing-photos-ai/"
+   },
+   {
+    "label": "About",
+    "href": "/about/"
+   },
         {
           "label": "Contact",
           "href": "/contact/"
