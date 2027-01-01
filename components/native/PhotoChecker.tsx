@@ -441,7 +441,16 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
                     </button>
                   </span>
                 ) : null}
-                <span className="pc-choose">{t.choosePhoto}</span>
+                <button
+                  type="button"
+                  className="pc-choose"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    fileRef.current?.click();
+                  }}
+                >
+                  {t.choosePhoto}
+                </button>
               </div>
           </label>
           <p className="pc-sample">
