@@ -47,7 +47,6 @@ export type MarketplaceRules = {
 // own help pages and competitor preflight tools. Rendered on the page next
 // to the rules it dates (strategy: every citation carries its check date;
 // re-verify within 90 days of it).
-export const RULES_LAST_CHECKED = "2026-12-27";
 
 // Figures a photo must clear to upload cleanly. Hard rules come from what the
 // marketplace publishes for listing photos (re-checked against competitor

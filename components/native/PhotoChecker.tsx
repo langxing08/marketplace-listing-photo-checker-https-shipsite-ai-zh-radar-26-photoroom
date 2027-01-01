@@ -11,7 +11,6 @@ import { Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import {
   MARKETPLACES,
-  RULES_LAST_CHECKED,
   allMarketplaceRows,
   checkPhoto,
   formatFromMime,
@@ -114,7 +113,6 @@ function buildReportText(held: Held & { report: PhotoReport }): string {
   const r = held.report;
   const lines: string[] = [
     "Marketplace Listing Photo Checker — inspection report",
-    `Marketplace photo rules last checked ${RULES_LAST_CHECKED}.`,
     "",
     `Photo: ${held.file.name}`,
     `Resolution: ${held.width ?? "?"} x ${held.height ?? "?"} px`,
@@ -499,9 +497,6 @@ export default function PhotoChecker({ t, sampleCredit }: { t: UiStrings; sample
               </div>
             ) : null}
           </div>
-          <p className="pc-checked">
-            {formatMessage(t.rulesLastChecked, { date: RULES_LAST_CHECKED })}
-          </p>
         </>
       }
       result={held && report && phase !== "error" ? (
