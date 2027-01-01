@@ -13,6 +13,7 @@ import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import PlatformsPage from "./PlatformsPage";
 import EtsyListingPhotosAiPage from "./EtsyListingPhotosAiPage";
+import Ai80sRetroPhotoGeneratorPage from "./Ai80sRetroPhotoGeneratorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/platforms/": PlatformsPage,
   "/etsy-listing-photos-ai/": EtsyListingPhotosAiPage,
+  "/ai-80-s-retro-photo-generator/": Ai80sRetroPhotoGeneratorPage,
 };
 
