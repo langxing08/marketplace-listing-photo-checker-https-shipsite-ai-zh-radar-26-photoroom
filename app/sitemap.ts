@@ -20,5 +20,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  // Guide URLs appended beside the route list, in the same trailing-slash
+  // path form; a URL the routes above already contribute is not repeated.
+  const guides: MetadataRoute.Sitemap = [
+    {
+      url: absoluteSiteUrl("/ai-80-s-retro-photo-generator/"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+  const alreadyListed = new Set(primary.map((entry) => entry.url));
+  return [...primary, ...guides.filter((entry) => !alreadyListed.has(entry.url)), ...locales];
 }
