@@ -59,13 +59,14 @@ a{color:var(--accent)}
 .pc-select:active{background-color:var(--accent-soft)}
 .pc-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* The whole drop area is one real clickable control (a label around the file
-   input). It still needs a visible edge so a visitor recognises it as an
-   upload box at a glance — the kit's dashed outline, in the darker control
-   line so it holds on the white tool card. */
-.pc-drop{position:relative;border:2px dashed var(--control-line);border-radius:var(--radius);background:transparent;padding:var(--space-m) var(--space-l)}
+   input). It needs a visibly boxed edge so a visitor recognises it as an
+   upload box at a glance: a solid 2px frame in the accent (a dashed hairline
+   in the control line does not read as an edge at desktop widths) over a
+   tone-step fill, on the white tool card. */
+.pc-drop{position:relative;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface-alt);padding:var(--space-m) var(--space-l)}
 .pc-drop:hover,.pc-drop:focus-within,.pc-drop[data-over]{background:var(--accent-soft);border-color:var(--accent)}
 .pc-drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-.pc-choose{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;padding:0 var(--space-m);border:1px solid var(--accent);border-radius:var(--radius);font-weight:600;color:var(--on-accent);background:var(--accent)}
+.pc-choose{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;padding:0 var(--space-m);border:1px solid var(--accent);border-radius:var(--radius);font:inherit;font-weight:600;color:var(--on-accent);background:var(--accent);cursor:pointer}
 .pc-drop:hover .pc-choose,.pc-drop:focus-within .pc-choose,.pc-drop[data-over] .pc-choose{background:var(--accent-strong);border-color:var(--accent-strong)}
 .pc-drop-inner{display:grid;gap:.3rem;justify-items:center;color:var(--text-soft);padding:.5rem}
 .pc-drop-inner svg{width:34px;height:34px;color:var(--accent)}
