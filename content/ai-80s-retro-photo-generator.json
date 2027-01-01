@@ -1,0 +1,94 @@
+{
+  "title": "AI 80s Retro Photo Generator: How the Style Works & How to Check the Output",
+  "description": "How an AI 80s retro photo generator works — synthwave color, VHS grain, neon and chrome gradients — with real usage steps, worked examples, and a free browser check for the photo you end up with.",
+  "h1": "AI 80s Retro Photo Generator: the Style, the Steps and the Check",
+  "heroText": "An AI 80s retro photo generator turns an ordinary picture into something that looks pulled off a 1985 VHS tape: synthwave sunset colors, video grain, neon glow and chrome gradients. This guide explains what the style actually is, how the generation works step by step, what a good result looks like — and, because the output is an AI-made image, how to run the photo you end up with through the free checker on this site's home page to see its traces for yourself.",
+  "ctas": [
+    {
+      "label": "Check a photo now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the check reads AI traces",
+      "href": "/how-it-works/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-the-style",
+      "title": "What an 80s retro photo actually is",
+      "body": "The look people ask an AI 80s retro photo generator for is not one effect but a stack of them, all borrowed from how video and print actually looked in the 1980s. The color side comes from analog broadcast: saturated magenta-to-cyan synthwave sunsets, teal-and-orange pushes in the shadows, and the chrome lettering with a pink-to-blue gradient that every mall poster and album cover used. The texture side comes from tape: VHS grain and chroma bleed that smear color off the edges of bright objects, horizontal scan lines, slight interlacing jitter, and a soft focus no lens ever produced but every duplicated tape did. Composition finishes it — a laser grid receding to a horizon, palm silhouettes, a sports car or boombox as the prop, and studio flash photography with hard, direct shadows like a school picture day. An AI 80s retro photo generator learns these cues from thousands of period photos, scans and film stills, so when you describe the style to it, it reassembles the whole stack rather than applying a single filter. That matters later in this guide, because a stack of period-accurate effects is also a stack of things a checker reads as generation traces."
+    },
+    {
+      "id": "how-generation-works",
+      "title": "How the generation actually works",
+      "body": "Every AI 80s retro photo generator you will meet today is a diffusion model with a style prompt. In plain terms: the model starts from random noise and removes it in steps, steered by your text, until the noise resolves into an image that matches both the subject you named and the decade cues you asked for. The 80s part is carried by tokens in the prompt — phrases like VHS still, 1980s flash photo, synthwave palette or CRT scan lines each pull the output toward a specific cluster of the training data. Two practical consequences follow. First, the model does not edit your original photo pixel by pixel; most tools regenerate the scene in the target style, keeping your composition and subject only loosely, so portraits can drift away from the real person. Second, because the whole frame is synthesized — grain, scan lines, colors and all — the saved file is a generation output, not a camera capture: it typically carries no camera EXIF, and its pixel statistics are the smooth, low-noise kind this site's checker was built to notice. Knowing how the generation works is what makes the check at the end of this page meaningful rather than surprising."
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use an AI 80s retro photo generator: the steps",
+      "body": "The flow is close to identical across the popular tools, whether they run as a web app or a phone editor. Five steps, and the third one is where most bad results are decided.",
+      "steps": [
+        {
+          "title": "Choose your source",
+          "body": "Pick a clear, well-lit photo — a portrait, a car, a storefront. A sharp original gives the generator more structure to keep; a dark or blurry one gets invented on your behalf, and the invented parts will not be you."
+        },
+        {
+          "title": "Pick the 80s preset or write the prompt",
+          "body": "Most AI 80s retro photo generator tools ship a named preset. If you write the prompt yourself, name the medium, not just the decade: \"1987 flash photo on VHS tape, scan lines, chroma bleed, synthwave sunset gradient\" produces a far more period-correct frame than \"make it retro\"."
+        },
+        {
+          "title": "Decide what must stay true",
+          "body": "If the photo is of a real person or a real product, say so in the prompt and keep the strength or denoise setting moderate so faces and lettering survive the re-render. Push the style to maximum and the generator will happily replace the person with a plausible stranger wearing their clothes."
+        },
+        {
+          "title": "Generate several and judge them like a 1980s lab would",
+          "body": "Run three or four passes and pick the one whose light logic holds: one shadow direction, highlights that match the flash, grain that sits on the whole frame evenly. A result with a laser grid behind a portrait and a shadow pointing the wrong way reads as a render at a glance — the exact cue buyers and viewers are taught to spot."
+        },
+        {
+          "title": "Save the original file and check it",
+          "body": "Export at full resolution and keep that file, not a screenshot. Then run it through the checker on this site's home page — a minute, free, entirely in your browser — to see the metadata and pixel evidence the generation left behind, described below."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Say the input is a phone portrait: a person against a plain wall, taken at midday. A good AI 80s retro photo generator result keeps the face and hair recognizable and changes everything around them — the wall becomes a synthwave gradient running magenta to indigo, a hard on-camera flash appears as the light source with a crisp shadow behind the subject, the whole frame softens as if read off a VHS tape, and faint horizontal scan lines cross the highlights. The saved file tells the other half of the story: the metadata pass finds no camera make, model or capture date, because the file was written by the generation tool, and the pixel pass reads the frame as unusually smooth and evenly colored for a camera photo — the grain you see is painted on, not sensor noise. Neither finding is a problem when the photo is openly a styled render for a Depop banner or a party invite; both matter the moment the same image is presented as a real photograph. That is the line the checker on the home page exists to help you see, with an uncertainty note on every finding instead of a verdict."
+    },
+    {
+      "id": "relation-to-checker",
+      "title": "How this page relates to the photo checker on this site",
+      "body": "To be plain about it: this site does not generate 80s retro photos. This page is a guide — it explains the style, the steps and the output of an AI 80s retro photo generator, and it points at the one tool this site actually runs: the [listing photo checker on the home page](/). The two halves fit together naturally, because every generated photo is also a photo someone may later have to judge. If you have generated a picture and want to see what evidence it carries — the missing EXIF, the painted-on grain, the uniform synthwave background — upload it to the checker and read the findings; the same flow a buyer runs on a suspect listing photo is exactly the flow you can run on your own creation before you publish it. If you are on the other side, the guide on [how AI photo detection works](/how-it-works/) explains what the checker reads and why it reports uncertainty rather than a score, and the seller-side guide on [Etsy listing photos and AI generation](/etsy-listing-photos-ai/) covers the marketplace situation where a retro-styled render is most likely to meet a skeptical audience."
+    },
+    {
+      "id": "where-to-use",
+      "title": "Where an 80s retro generated photo fits — and where it doesn't",
+      "body": "The style earns its keep where the decade is the point: party invitations, band and mixtape artwork, stream overlays, Depop and vintage-shop banners, thumbnails for retro-gaming content, and editorial illustrations about the 1980s. In all of those, nobody is being told the photo is an unedited record of reality, so the generation traces are harmless — they are the aesthetic. The style does not belong where a photo is presented as evidence of a real, current thing: a marketplace listing photo of the actual item you will ship, a proof-of-condition photo for a buyer, or any picture whose value depends on the viewer trusting that a camera saw it. Platforms keep tightening their policies on AI imagery in listings, and an obviously generated retro frame in a listing for a real vintage camera is self-defeating twice over — it misstates the item and it invites the suspicion the rest of the listing then has to fight. If your goal is a real item photographed with 80s flavor, shoot it for real and lean on lighting and color in the edit; keep the AI 80s retro photo generator for the work that is openly art."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to upload my photo to use an AI 80s retro photo generator?",
+      "answer": "For photo-to-photo tools, yes — the generator needs a source image to restyle, and that upload goes to whichever company runs the tool, on their servers, under their terms. Text-to-image tools skip the upload entirely: you describe the 80s scene and the generator builds it from the description. Either way, nothing here is required — this guide page is read-only, and the checker on this site's home page is the only tool that asks you for a photo, which it processes in your browser without uploading it anywhere."
+    },
+    {
+      "question": "What is the difference between an AI 80s retro photo generator and this site's photo checker?",
+      "answer": "They are opposite directions on the same road. The generator makes an AI-styled image; the checker reads a photo's metadata and pixels for traces of AI generation and reports each finding with an uncertainty note. This site runs only the checker — there is no generator here. The natural loop is to generate your retro photo with a tool of your choice, then run the saved file through the checker on the home page to see the evidence it carries before you publish it."
+    },
+    {
+      "question": "Can the checker tell whether a photo came out of an AI 80s retro photo generator?",
+      "answer": "Sometimes, with honest limits. An 80s-styled generation typically arrives with no camera EXIF and pixel statistics smoother than a camera records — both are findings the checker reports. But the painted-on VHS grain that is the point of the style can mask the too-smooth traces underneath, and a heavily edited real photo can trip the same pixel checks in reverse. Every result is a list of signals with uncertainty notes, never a verdict or a percentage, and a clean result is not proof a photo is real."
+    },
+    {
+      "question": "Which platforms is an 80s retro generated photo suitable for?",
+      "answer": "Wherever the look is openly decorative: social posts, banners and shop art on platforms like Depop, Etsy listing graphics that are clearly styled imagery rather than the item photo, stream overlays, event flyers and music artwork. It is the wrong tool for the photo that proves what a marketplace item is — a listing's main photo of a real item should be a real photo of that item, whatever decade its flavor is."
+    },
+    {
+      "question": "Does checking a generated photo cost anything, and is my photo uploaded?",
+      "answer": "The checker is free, needs no account, and has no cap on runs. The photo is decoded and measured entirely inside your own browser tab — no pixel or metadata byte is sent to a server — so it is safe to run unreleased or personal pictures through it."
+    }
+  ]
+}
