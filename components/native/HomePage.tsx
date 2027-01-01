@@ -3,7 +3,6 @@
 // what to do next, questions — and the page ends back at the tool.
 import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "@/components/Layout";
 import PhotoChecker from "@/components/native/PhotoChecker";
-import { RULES_LAST_CHECKED } from "@/lib/photo-check";
 import { SiteFooter, SiteHeader, SkipLink } from "@/components/site/SiteChrome";
 import { SAMPLE_PHOTO } from "@/lib/sample-photo";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -169,8 +168,7 @@ EXIF:Software          <none found — no generation or editor tag>`}
                           </table>
                           <figcaption>
                             Four of the thirteen marketplace rulebooks this pass compares, with their published
-                            figures (checked {RULES_LAST_CHECKED}). The result shows all thirteen verdicts in one
-                            table.
+                            figures. The result shows all thirteen verdicts in one table.
                           </figcaption>
                         </figure>
                       )}

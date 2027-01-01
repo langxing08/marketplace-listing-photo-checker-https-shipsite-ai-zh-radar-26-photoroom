@@ -52,7 +52,6 @@ a{color:var(--accent)}
 
 /* The checker's controls */
 .pc-specline{margin:.4rem 0 0;font-size:var(--step--1,.9rem);color:var(--text-soft)}
- .pc-checked{margin:.25rem 0 0;font-size:var(--step--1,.9rem);color:var(--text-soft)}
 .pc-select-wrap{position:relative}
 .pc-select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 42px 0 14px;border:1px solid var(--control-line);border-radius:var(--radius);background:var(--surface) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231e5a3c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/14px 9px;font:inherit;color:var(--text);cursor:pointer}
 .pc-select:hover{border-color:var(--accent)}
@@ -66,8 +65,8 @@ a{color:var(--accent)}
 .pc-drop{position:relative;border:2px solid var(--accent);border-radius:var(--radius);background:var(--surface-alt);padding:var(--space-m) var(--space-l)}
 .pc-drop:hover,.pc-drop:focus-within,.pc-drop[data-over]{background:var(--accent-soft);border-color:var(--accent)}
 .pc-drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
-.pc-choose{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;padding:0 var(--space-m);border:1px solid var(--accent);border-radius:var(--radius);font:inherit;font-weight:600;color:var(--on-accent);background:var(--accent);cursor:pointer}
-.pc-drop:hover .pc-choose,.pc-drop:focus-within .pc-choose,.pc-drop[data-over] .pc-choose{background:var(--accent-strong);border-color:var(--accent-strong)}
+.pc-choose{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.4rem;padding:0 var(--space-m);border:1px solid var(--control-line);border-radius:var(--radius);font:inherit;font-weight:600;color:var(--accent);background:transparent;cursor:pointer}
+.pc-drop:hover .pc-choose,.pc-drop:focus-within .pc-choose,.pc-drop[data-over] .pc-choose{border-color:var(--accent)}
 .pc-drop-inner{display:grid;gap:.3rem;justify-items:center;color:var(--text-soft);padding:.5rem}
 .pc-drop-inner svg{width:34px;height:34px;color:var(--accent)}
 .pc-drop-inner strong{font-size:1.05rem;color:var(--text)}
@@ -186,6 +185,10 @@ a{color:var(--accent)}
 .pc-moment figcaption,.pc-step-fig figcaption{font-size:.85rem;color:var(--text-soft)}
 .pc-steps{list-style:none;counter-reset:pc-step;display:grid;gap:1.4rem;margin:1.4rem 0 0;padding:0}
 .pc-step{counter-increment:pc-step;display:grid;gap:.7rem;padding:1.1rem;border-radius:var(--radius-large);background:var(--surface);border:1px solid var(--control-line)}
+/* Grid children keep their content's min-width unless told otherwise, which
+   lets a long code line inside a step push past the viewport; zero lets the
+   pre shrink to the track and scroll inside itself instead. */
+.pc-step > *,.pc-step-fig > *{min-width:0}
 .pc-step h3{margin:0;font-size:1.1rem}
 .pc-step h3::before{content:counter(pc-step) ". "}
 .pc-step-fig{margin:0;display:grid;gap:.55rem}
