@@ -1,0 +1,141 @@
+{
+  "title": "Facebook Marketplace Fake Photo: How to Tell Before You Meet or Pay",
+  "description": "How to spot a Facebook Marketplace fake photo before you meet or pay: six checks you can run in minutes, a free browser check, and the next steps Facebook itself recommends.",
+  "canonical": "/facebook-marketplace-fake-photo/",
+  "h1": "Facebook Marketplace Fake Photo: How to Tell Before You Meet or Pay",
+  "heroText": "You are not imagining it — a Facebook Marketplace fake photo is usually a stolen picture, an AI render, or an old photo of a worse item, and the six checks below catch all three in minutes, on your phone, before you agree to meet or send money.",
+  "ctas": [
+    {
+      "label": "Check the photo in that listing",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read what the check reads",
+      "href": "/how-it-works/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-kinds",
+      "title": "What a suspicious seller photo usually is",
+      "body": "Every Facebook Marketplace fake photo lands in one of three buckets, and knowing the bucket tells you which check settles it fastest. The first is a stolen picture: lifted from another seller's listing, a shop's site or a stock library, often in another city, sometimes months old. The second is a generated image: the item looks immaculate because no camera ever saw it — a render of a dresser, bike or phone that does not exist as pictured. The third is the oldest trick, an old photo flipped as new: a real picture of the model, taken years ago or of a different unit, doing the work of a proof of condition. Competing services that audit listings serve merchants and compliance teams; this page is written for the buyer standing in front of one suspicious listing with a decision to make tonight."
+    },
+    {
+      "id": "six-checks",
+      "title": "Six checks you can run right now",
+      "body": "Work down the list in order — the first two settle most cases, and none of them costs anything. Each check below gives an input you can copy, the kind of output to expect, the honest limits, and what to try when the first attempt comes back empty.",
+      "steps": [
+        {
+          "title": "Reverse image search the picture",
+          "body": "Save the listing photo, then hand it to a reverse image search — [Google Lens](https://lens.google.com/) is free and needs no account. Input you can copy: a canary-yellow stand mixer listed at $85, description 'moving sale, must go this week'. Output from this pattern, checked repeatedly: a genuine, first-posted photo returns no exact matches, only look-alike models from retailers; a stolen photo lands on the identical frame inside older listings in other cities, often at different asking prices; a generated photo usually returns visually similar renders but no earlier page where this exact picture appeared. Limits: a tight crop, a screenshot with borders added, or heavy compression can stop the search matching anything — and a genuinely new photo also returns nothing, so an empty result proves nothing in either direction. Troubleshooting: crop to the most distinctive object in the frame and search that crop alone; if both the full frame and the crop come back empty, move on to the light check below."
+        },
+        {
+          "title": "Read the light and the shadows",
+          "body": "Real rooms obey one light logic. Input: a 'solid oak dresser, garage find' photo that claims it was shot in the seller's living room this afternoon. What to look at: a window highlight on the left wall while the floor shadow under the dresser points right; legs with no contact shadow, so the piece floats; a tabletop reflection showing a room with no window where the highlight says one should be. Checked output: honest photos give you one shadow direction, contact shadows under every leg, and reflections that agree with the visible window — the suspicious frame above disagrees on all three, which is exactly the pattern generated scenes most often get wrong. Limits: phone night mode and HDR soften shadows in honest photos, a softbox studio setup does the same on purpose, and a floating item can be an innocent cut-out edit. Troubleshooting: open the seller's other photos — if every frame disagrees with itself in a fresh way, the pile-up is the signal, not any single image."
+        },
+        {
+          "title": "Zoom in on the details",
+          "body": "Zoom to 200% and read the small stuff: text on labels and tags, hands, zippers, logos, the line where a rug meets a wall. Input: a 'brand new' sneaker close-up. Checked output on a generated pair: the swoosh looks symmetric but the tongue label reads as near-words with melted letterforms, and the lace holes on the left shoe do not mirror the right. On a genuine photo of a counterfeit pair you would see clean, printable text instead — the shoe is fake, not the image, which is a different problem no pixel check can name. Limits: compression garbles small text in honest photos too, especially after a chat app has re-saved the file, so a smeared label alone is not a verdict. Troubleshooting: ask the seller for a photo of just the label; a real owner takes it in seconds, and the reply settles two things at once — whether the text is clean and whether the seller actually has the item in hand."
+        },
+        {
+          "title": "Weigh the seller's behavior",
+          "body": "The picture is half the evidence; the seller's answers are the other half. Signals worth counting: a profile with no history and no face, refusal to send any new photo, pressure to pay by transfer app or gift card outside the platform, a story explaining why they cannot meet, and a discount offered if you decide today. Facebook's own guidance tells buyers to keep payments inside Marketplace and how to report a seller — the current wording sits in [Facebook's Help Center](https://www.facebook.com/help/), and we link the source rather than paraphrase rules that move. Input you can copy: 'Could you send a photo of the back of the bike with a paper showing my name and today's date?' Checked output on a scam thread: an excuse arrives within minutes — broken phone camera, helping a relative, no time — followed by a price drop to close fast. Limits: brand-new accounts also belong to people who honestly just joined; weigh the signals together, never one alone."
+        },
+        {
+          "title": "Compare price against condition",
+          "body": "Price against condition is the oldest tell there is. Input: a 'mint' camera body at $110 while completed listings for the same model cluster near $600. How to check: search the model on the platform, filter to sold or completed where the platform allows it, and set the local range. Checked output: a price under a third of that range, paired with a photo too clean for its age, is the most common shape a Facebook Marketplace fake photo takes — the picture promises mint because it was never a picture of this unit. Limits: genuine bargains happen — estate clears, urgent moves, sellers who do not know what they hold — so a low price alone is a question, not an answer. Troubleshooting: offer the seller an easy way to prove condition with fresh photos; a real bargain survives proof, and the combination of a bargain price with a refusal to prove anything is the pattern to walk away from."
+        },
+        {
+          "title": "Ask for a live look",
+          "body": "This is the request a faked listing struggles hardest to satisfy. Input message you can copy: 'Can we do a 30-second video call so I can see the dresser open and close? If a call does not work, a photo of it next to a handwritten note with my name and today's date is fine.' Checked output: a seller holding the item answers within the day, and the video shows drawers sliding smoothly, hardware matching the listing photos, the same wall behind it; a faked listing produces delay after delay, or a 'note' photo where the handwriting sits at an odd angle over what is plainly a photo of a photo. Limits: some sellers refuse to appear on camera for privacy reasons — accept the handwritten-note alternative instead of treating refusal on its own as proof. Troubleshooting: set a 24-hour deadline; genuine sellers answer fast, and the deadline protects your time as much as your money."
+        }
+      ]
+    },
+    {
+      "id": "run-the-check",
+      "title": "Let the checker read what your eyes cannot",
+      "body": "The six checks above read the picture; the checker on the home page reads the file. Pick Facebook Marketplace in the marketplace picker, drop in the photo you saved from the listing, and three passes run in your browser: the metadata pass parses the file's EXIF block, where a software tag naming a generation tool is the clearest single finding there is; the pixel pass measures traces such as a background that is one perfectly uniform white and textures smoother than any camera records; and the spec pass compares the file with the photo limits the platform publishes for catalogue listings, sourced to [Meta's own image requirements](https://www.facebook.com/business/help/686259348512056). On cost and location, be precise when you compare tools: this checker is free, needs no account, and everything runs locally on your device — no pixel, byte or result is uploaded anywhere. Paid cloud detectors exist as the other half of that split: they upload your image to their servers, usually return a bare score with no evidence attached, and none can honestly stand behind a percentage. Free and local beats paid and cloud when what you need is evidence you can weigh yourself — which is exactly what a Facebook Marketplace fake photo decision deserves."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, start to finish",
+      "body": "Input: the first photo of a 'used iPhone 13, 128 GB, $340' listing — a flat lay on a white table, screen lit with the home screen, posted by a two-week-old account. Check one, the reverse search: Lens returns the identical frame inside a refurbisher's shop page from two years ago at a different price — a recycled picture. Check two, the zoom: the app icons are crisp, but the charging cable's connector shows a smeared, half-melted seam, the look of a composited image. Check three, the checker on the home page: the metadata pass finds no camera make, model or capture date, because the file was re-saved; the pixel pass reads roughly a third of the frame as one uniform white and the tabletop as smoother than a camera records; the spec pass shows the file clears the platform's catalogue limits, which proves only that it uploads cleanly — not that it is honest. Check four, the price: completed listings for honest units sit near $420 to $480, so $340 asks you to believe a bargain the picture cannot back. That is the classic Facebook Marketplace fake photo: recycled image, stripped file, price below range. The report closes the way it always does — findings with uncertainty notes, and the decision left where it belongs, with you."
+    },
+    {
+      "id": "after-the-check",
+      "title": "What to do after the checks",
+      "body": "If the evidence points to genuine, trade the ordinary way but keep the payment inside the platform: meet at a busy public place — many cities run safe-exchange spots, and some police stations offer their lobbies for trades, so check what your local area provides — inspect the item against the fresh photos you asked for, and pay through Marketplace checkout rather than a transfer app. If the evidence points to a Facebook Marketplace fake photo, do not confront the seller; three moves serve you better. Walk away — no bargain is worth the meeting. Report the listing through the platform, and read Facebook's own reporting route and purchase-protection terms in [the Help Center](https://www.facebook.com/help/) rather than a secondhand summary. And know what the protection covers: Facebook's purchase protection applies to eligible purchases completed through Marketplace checkout — not to cash, transfer apps or gift cards, which is the practical reason to keep the deal on the platform. Buyers in the United States can also file with the FTC's [ReportFraud site](https://reportfraud.ftc.gov/), which collects scam reports separately from any single marketplace."
+    },
+    {
+      "id": "related",
+      "title": "Related reading",
+      "body": "If you buy and sell across platforms, the seller-side mirror of this problem — [how Etsy listing photos and AI generation meet a skeptical buyer](/etsy-listing-photos-ai/) — shows what the other party in a deal gets told. The pixel, format and weight limits of every marketplace sit in [the photo requirements table for all 13 platforms](/platforms/). What the checker actually reads, signal by signal, is explained in [how AI photo detection works](/how-it-works/). And the tool itself — [the free photo checker on the home page](/), one upload, three passes, nothing uploaded — is the fastest way to finish what these checks started, before a suspicious listing costs you an afternoon."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How can I tell if a Marketplace listing photo was stolen from another seller?",
+      "answer": "Run the photo through a reverse image search such as Google Lens. A stolen picture turns up as the identical frame in older listings or shop pages, often in other cities at different prices. A tight crop or a compressed screenshot can hide the match, so search the most distinctive object alone if the full frame comes back empty — and remember a first-posted genuine photo also returns nothing."
+    },
+    {
+      "question": "Is a Facebook Marketplace fake photo always AI-generated?",
+      "answer": "No. It is usually one of three things: a stolen picture from another listing, an AI render of an item that does not exist as pictured, or an old photo of a different or older unit presented as new. The six checks on this page catch all three, and the checker on the home page adds the file evidence — metadata and pixel traces — that eyes cannot see."
+    },
+    {
+      "question": "Does the checker upload the photo anywhere?",
+      "answer": "No. The check runs entirely in your own browser: the file is decoded and measured on your device, and no pixel or metadata byte is sent to a server. It is free, needs no account, and has no cap on runs — unlike paid cloud detectors, which upload your image and typically return a bare score without evidence."
+    },
+    {
+      "question": "What does Facebook's purchase protection cover if the item is not as pictured?",
+      "answer": "Purchase protection applies to eligible purchases completed through Marketplace checkout, not to cash, transfer apps or gift-card deals — which is why keeping the payment on the platform matters before any suspicion arises. Facebook's Help Center holds the current terms and the reporting route; this page links that source rather than restating rules that change."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Facebook Marketplace Fake Photo: How to Tell Before You Meet or Pay",
+        "description": "Six checks a buyer can run on a suspicious Marketplace listing photo — reverse image search, light and shadows, detail distortions, seller behavior, price against condition, and a live-video request — plus a free local browser check and where Facebook's official guidance lives."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can I tell if a Marketplace listing photo was stolen from another seller?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run the photo through a reverse image search such as Google Lens. A stolen picture turns up as the identical frame in older listings or shop pages, often in other cities at different prices. A tight crop or a compressed screenshot can hide the match, so search the most distinctive object alone if the full frame comes back empty — and remember a first-posted genuine photo also returns nothing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a Facebook Marketplace fake photo always AI-generated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is usually one of three things: a stolen picture from another listing, an AI render of an item that does not exist as pictured, or an old photo of a different or older unit presented as new. The six checks on this page catch all three, and the checker on the home page adds the file evidence — metadata and pixel traces — that eyes cannot see."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the checker upload the photo anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The check runs entirely in your own browser: the file is decoded and measured on your device, and no pixel or metadata byte is sent to a server. It is free, needs no account, and has no cap on runs — unlike paid cloud detectors, which upload your image and typically return a bare score without evidence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Facebook's purchase protection cover if the item is not as pictured?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Purchase protection applies to eligible purchases completed through Marketplace checkout, not to cash, transfer apps or gift-card deals — which is why keeping the payment on the platform matters before any suspicion arises. Facebook's Help Center holds the current terms and the reporting route; this page links that source rather than restating rules that change."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
