@@ -64,6 +64,9 @@ export default function HowItWorksPage({ content, config }: PageProps) {
               <a className="ss-secondary" href="/platforms/">
                 Photo requirements for all 13 platforms
               </a>
+              <a className="ss-secondary" href="/platforms/">
+                marketplace photo requirements
+              </a>
             </>
           }
         />
