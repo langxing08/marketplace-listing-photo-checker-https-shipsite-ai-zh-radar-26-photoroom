@@ -79,6 +79,9 @@ export default function AiBabyGeneratorFromParentsPhotosPage({ content, config }
               <a className="ss-secondary" href="/ai-80-s-retro-photo-generator/">
                 AI 80s retro photo generator guide
               </a>
+              <a className="ss-secondary" href="/ai-baby-photo-generator/">
+                AI baby photo generator guide
+              </a>
             </>
           }
         />

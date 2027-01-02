@@ -107,6 +107,9 @@ export default function Ai80sRetroPhotoGeneratorPage({ content, config }: PagePr
               <a className="ss-secondary" href="/etsy-listing-photos-ai/">
                 Etsy listing photos and AI generation
               </a>
+              <a className="ss-secondary" href="/ai-baby-photo-generator/">
+                AI baby photo generator guide
+              </a>
             </>
           }
         />
