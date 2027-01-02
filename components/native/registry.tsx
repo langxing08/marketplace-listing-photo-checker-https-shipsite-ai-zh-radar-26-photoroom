@@ -15,6 +15,7 @@ import PlatformsPage from "./PlatformsPage";
 import EtsyListingPhotosAiPage from "./EtsyListingPhotosAiPage";
 import Ai80sRetroPhotoGeneratorPage from "./Ai80sRetroPhotoGeneratorPage";
 import AiBabyGeneratorFromParentsPhotosPage from "./AiBabyGeneratorFromParentsPhotosPage";
+import AiBabyPhotoGeneratorPage from "./AiBabyPhotoGeneratorPage";
 import FacebookMarketplaceFakePhotoPage from "./FacebookMarketplaceFakePhotoPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -39,6 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/etsy-listing-photos-ai/": EtsyListingPhotosAiPage,
   "/ai-80-s-retro-photo-generator/": Ai80sRetroPhotoGeneratorPage,
   "/ai-baby-generator-from-parents-photos/": AiBabyGeneratorFromParentsPhotosPage,
+  "/ai-baby-photo-generator/": AiBabyPhotoGeneratorPage,
   "/facebook-marketplace-fake-photo/": FacebookMarketplaceFakePhotoPage,
 };
 
