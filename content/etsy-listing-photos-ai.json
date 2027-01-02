@@ -77,7 +77,7 @@
         },
         {
           "title": "Pick Etsy as the marketplace",
-          "body": "The spec pass then measures the photo against Etsy's published photo rules — 2000 px on the wider side and 1 MB as JPEG, PNG or GIF — so you learn in the same pass whether the photo meets the marketplace's own requirements."
+          "body": "The spec pass then measures the photo against Etsy's published [photo rules](/platforms/) — 2000 px on the wider side and 1 MB as JPEG, PNG or GIF — so you learn in the same pass whether the photo meets the marketplace's own requirements."
         },
         {
           "title": "Read the signals, not a score",
@@ -149,7 +149,7 @@
     {
       "id": "etsy-rules",
       "title": "What Etsy expects when AI is in the listing",
-      "body": "Etsy's handmade and creativity policies ask sellers to describe accurately how an item is made, and marketplace guidance in general keeps moving toward disclosure when AI tools help create a listing or its imagery. Rules and enforcement change, and paraphrases secondhand spread rumour, so this page does not restate them; the sourced photo spec per platform, with a checked date and a link to each source, lives in the photo requirements guide. Two things hold regardless of how the wording evolves: describe your process accurately in the listing, and keep the photos of the actual item you ship. Whatever a buyer finds when they search \"Etsy listing photos AI generated\", the strongest answer on your side is a listing whose words and photos both match the item that arrives in the post."
+      "body": "Etsy's handmade and creativity policies ask sellers to describe accurately how an item is made, and marketplace guidance in general keeps moving toward disclosure when AI tools help create a listing or its imagery. Rules and enforcement change, and paraphrases secondhand spread rumour, so this page does not restate them; the sourced photo spec per platform, with a checked date and a link to each source, lives in the [photo requirements guide for every supported platform](/platforms/). Two things hold regardless of how the wording evolves: describe your process accurately in the listing, and keep the photos of the actual item you ship. Whatever a buyer finds when they search \"Etsy listing photos AI generated\", the strongest answer on your side is a listing whose words and photos both match the item that arrives in the post."
     },
     {
       "id": "run-the-check",
