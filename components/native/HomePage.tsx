@@ -179,6 +179,10 @@ EXIF:Software          <none found — no generation or editor tag>`}
                   The full method, signal by signal:{" "}
                   <a href="/how-it-works/">how AI photo detection works for marketplace listing photos</a>.
                 </p>
+                <p>
+                  The published limits, platform by platform:{" "}
+                  <a href="/platforms/">marketplace photo requirements</a>.
+                </p>
               </Section>
             );
           }
